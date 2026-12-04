@@ -1,0 +1,7 @@
+.DS_Store
+__pycache__/
+*.pyc
+.vpp_update*
+*.kicad_prl
+*-backups/
+fp-info-cache

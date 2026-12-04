@@ -1,0 +1,105 @@
+{
+  "idle_rpm": 2209.0,
+  "linear_fit": {
+    "slope_rpm_per_pct": 23.238392857142852,
+    "intercept_rpm": 2264.928571428571,
+    "range_pct": [
+      10.0,
+      70.0
+    ],
+    "max_residual_rpm": 5.383928571429351
+  },
+  "top_rpm": 3985.0833333333335,
+  "saturates_at_pct": 80.0,
+  "source_log": "pump_curve_duty_rpm_20261203_182355.csv",
+  "steps": [
+    {
+      "duty_pct": 0.0,
+      "mean_rpm": 2209.0,
+      "std_rpm": 0.0,
+      "min_rpm": 2209.0,
+      "max_rpm": 2209.0,
+      "samples": 5
+    },
+    {
+      "duty_pct": 10.0,
+      "mean_rpm": 2499.25,
+      "std_rpm": 0.5,
+      "min_rpm": 2499.0,
+      "max_rpm": 2500.0,
+      "samples": 4
+    },
+    {
+      "duty_pct": 20.0,
+      "mean_rpm": 2730.25,
+      "std_rpm": 0.5,
+      "min_rpm": 2730.0,
+      "max_rpm": 2731.0,
+      "samples": 4
+    },
+    {
+      "duty_pct": 30.0,
+      "mean_rpm": 2961.75,
+      "std_rpm": 0.5,
+      "min_rpm": 2961.0,
+      "max_rpm": 2962.0,
+      "samples": 4
+    },
+    {
+      "duty_pct": 40.0,
+      "mean_rpm": 3193.0,
+      "std_rpm": 0.0,
+      "min_rpm": 3193.0,
+      "max_rpm": 3193.0,
+      "samples": 4
+    },
+    {
+      "duty_pct": 50.0,
+      "mean_rpm": 3424.25,
+      "std_rpm": 0.5,
+      "min_rpm": 3424.0,
+      "max_rpm": 3425.0,
+      "samples": 4
+    },
+    {
+      "duty_pct": 60.0,
+      "mean_rpm": 3655.75,
+      "std_rpm": 0.9574271077563381,
+      "min_rpm": 3655.0,
+      "max_rpm": 3657.0,
+      "samples": 4
+    },
+    {
+      "duty_pct": 70.0,
+      "mean_rpm": 3897.0,
+      "std_rpm": 2.449489742783178,
+      "min_rpm": 3894.0,
+      "max_rpm": 3899.0,
+      "samples": 4
+    },
+    {
+      "duty_pct": 80.0,
+      "mean_rpm": 3990.75,
+      "std_rpm": 14.84082207965583,
+      "min_rpm": 3983.0,
+      "max_rpm": 4013.0,
+      "samples": 4
+    },
+    {
+      "duty_pct": 90.0,
+      "mean_rpm": 3982.5,
+      "std_rpm": 0.5773502691896257,
+      "min_rpm": 3982.0,
+      "max_rpm": 3983.0,
+      "samples": 4
+    },
+    {
+      "duty_pct": 100.0,
+      "mean_rpm": 3982.0,
+      "std_rpm": 3.7416573867739413,
+      "min_rpm": 3978.0,
+      "max_rpm": 3987.0,
+      "samples": 4
+    }
+  ]
+}
