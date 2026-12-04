@@ -13,6 +13,7 @@ Team: Mark, Sean, Josh. Princeton University, Fall 2026.
 | [`vpp_pump_test/`](vpp_pump_test) | Arduino sketch for PWM control and tach readback, the laptop logger, the pump curve analysis, and Mac double-click launchers |
 | [`vpp_pump_test/logs/`](vpp_pump_test/logs) | Measured data: two duty sweeps and one manual test, with plots, fits, and summaries |
 | [`drawings/`](drawings) | Drawing set (PDF and PNG), with editable KiCad and draw.io sources |
+| [`docs/`](docs) | Original project proposal and bill of materials (see the notes there: both predate the current design) |
 
 ## Hardware
 
