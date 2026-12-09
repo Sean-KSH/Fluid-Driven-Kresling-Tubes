@@ -1,8 +1,8 @@
 # Project documents
 
-## [Final report draft](CEE345_Final_Report_draft.md)
+## [Final report](CEE345_Final_Report.docx)
 
-Snapshot of the report draft from December 8, written as a research paper. The editable copy is the team's report doc; this file is updated from it. Bracketed text is still to be filled in.
+The report draft as a Word document, written as a research paper with all figures embedded. This is the working copy. Bracketed text is still to be filled in.
 
 ## Starting documents
 

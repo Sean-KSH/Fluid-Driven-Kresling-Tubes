@@ -14,7 +14,7 @@ Team: Mark, Sean, Josh. Princeton University, Fall 2026.
 | [`vpp_pump_test/logs/`](vpp_pump_test/logs) | Measured data: two duty sweeps and one manual test, with plots, fits, and summaries |
 | [`fabrication/`](fabrication) | The laser cut file for the four-stage Kresling tower and a script that computes its folded geometry |
 | [`drawings/`](drawings) | Drawing set (PDF and PNG), with editable KiCad and draw.io sources, plus the report figures (F-1 pattern, F-2 fluidic circuits) |
-| [`docs/`](docs) | Final report draft, plus the original proposal and bill of materials (both predate the current design) |
+| [`docs/`](docs) | Final report (Word), plus the original proposal and bill of materials (both predate the current design) |
 
 ## Hardware
 
