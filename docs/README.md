@@ -2,7 +2,7 @@
 
 ## [Final report](CEE345_Final_Report.docx)
 
-The report draft as a Word document, written as a research paper with all figures embedded. This is the working copy. Bracketed text is still to be filled in.
+The report draft as a Word document, written as a research paper with all figures embedded (about 9 pages). This is the working copy. Bracketed text is still to be filled in.
 
 ## Starting documents
 
