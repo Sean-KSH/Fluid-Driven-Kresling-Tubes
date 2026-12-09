@@ -1,6 +1,6 @@
 # CEE 345 Final Project: Kresling Actuation
 
-Water-actuated Kresling origami cells driven by a PWM-controlled pump. An Arduino Mega 2560 sets the pump speed over the pump's 4-pin PWM wire and reads the speed back from its tach wire, so each PWM duty setting can be mapped to a pump speed.
+A laser-cut acetate Kresling tower actuated by coolant from a PWM-controlled pump, as a first step toward soft fluidic circuits built from Kresling cells. An Arduino Mega 2560 sets the pump speed over the pump's 4-pin PWM wire and reads the speed back from its tach wire, so each PWM duty setting can be mapped to a pump speed. The working fluid is CryoFuel coolant; early tests use water with food coloring so flow and leaks are easy to see.
 
 Team: Mark, Sean, Josh. Princeton University, Fall 2026.
 
@@ -12,8 +12,9 @@ Team: Mark, Sean, Josh. Princeton University, Fall 2026.
 |---|---|
 | [`vpp_pump_test/`](vpp_pump_test) | Arduino sketch for PWM control and tach readback, the laptop logger, the pump curve analysis, and Mac double-click launchers |
 | [`vpp_pump_test/logs/`](vpp_pump_test/logs) | Measured data: two duty sweeps and one manual test, with plots, fits, and summaries |
-| [`drawings/`](drawings) | Drawing set (PDF and PNG), with editable KiCad and draw.io sources |
-| [`docs/`](docs) | Original project proposal and bill of materials (see the notes there: both predate the current design) |
+| [`fabrication/`](fabrication) | The laser cut file for the four-stage Kresling tower and a script that computes its folded geometry |
+| [`drawings/`](drawings) | Drawing set (PDF and PNG), with editable KiCad and draw.io sources, plus the report figures (F-1 pattern, F-2 fluidic circuits) |
+| [`docs/`](docs) | Final report draft, plus the original proposal and bill of materials (both predate the current design) |
 
 ## Hardware
 
@@ -54,7 +55,15 @@ The two sweeps agree within 7 RPM at every step. For a target speed in the linea
 - **It tops out below its 4500 RPM rating.** Speed flattens above 80% duty. Adapter voltage sag under load is one possible cause; that hasn't been checked yet.
 - **It runs at full speed for about 2 s whenever the Arduino resets,** because nothing drives the PWM wire during the reset. The logger lets the pump settle before a sweep, and the analysis ignores readings that are still changing.
 
+These sweeps are the initial setup check and were run with water.
+
+## Kresling tower
+
+Four hexagonal stages with alternating handedness, laser-cut from acetate. With rigid panels each stage deploys to about 29.4 mm and folds flat, twisting 45.4° between the two states. See [`fabrication/`](fabrication) for the pattern and geometry.
+
 ## Open items
 
-- Number of Kresling cells and how they are plumbed.
-- Pressure and flow measurement, to turn the duty-to-RPM curve into head and flow for sizing the cells.
+- Actuation tests on the sealed tower: lowest duty that moves it, repeatability, and leaks.
+- How the tower is plumbed (flow through or dead-ended).
+- Pressure and flow measurement, to turn the duty-to-RPM curve into pressure.
+- Heat exchange design and thermal tests.
