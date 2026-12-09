@@ -5,3 +5,11 @@ __pycache__/
 *.kicad_prl
 *-backups/
 fp-info-cache
+
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz

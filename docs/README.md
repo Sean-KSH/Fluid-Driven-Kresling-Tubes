@@ -1,8 +1,8 @@
 # Project documents
 
-## [Final report](CEE345_Final_Report.docx)
+## [Final report](CEE345_Final_Report.pdf)
 
-The report draft as a Word document, written as a research paper with all figures embedded (about 9 pages). This is the working copy. Bracketed text is still to be filled in.
+The report draft, written in LaTeX as a two-column research paper. Edit [`CEE345_Final_Report.tex`](CEE345_Final_Report.tex) and rebuild the PDF from this folder with `latexmk -pdf CEE345_Final_Report.tex`. Figures are pulled from `../drawings/png/` and `../vpp_pump_test/logs/`. Blue text in the PDF is a placeholder and red italic text is guidance; both are defined at the top of the .tex file.
 
 ## Starting documents
 
