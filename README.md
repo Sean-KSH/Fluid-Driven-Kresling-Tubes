@@ -1,6 +1,6 @@
 # CEE 345 Final Project: Kresling Actuation
 
-A laser-cut acetate Kresling tower actuated by coolant from a PWM-controlled pump, as a first step toward soft fluidic circuits built from Kresling cells. An Arduino Mega 2560 sets the pump speed over the pump's 4-pin PWM wire and reads the speed back from its tach wire, so each PWM duty setting can be mapped to a pump speed. The working fluid is CryoFuel coolant; early tests use water with food coloring so flow and leaks are easy to see.
+A proof-of-concept Kresling tower, cut from acetate sheet and sealed into a tube, that is deployed by coolant from a PWM-controlled pump. The goal is a deployable radiator where the same fluid both unfolds the structure and carries heat. An Arduino Mega 2560 sets the pump speed over the pump's 4-pin PWM wire and reads the speed back from its tach wire, so each PWM duty setting can be mapped to a pump speed. The working fluid is CryoFuel coolant; early tests use water with food coloring so flow and leaks are easy to see.
 
 Team: Mark, Sean, Josh. Princeton University, Fall 2026.
 
@@ -12,7 +12,7 @@ Team: Mark, Sean, Josh. Princeton University, Fall 2026.
 |---|---|
 | [`vpp_pump_test/`](vpp_pump_test) | Arduino sketch for PWM control and tach readback, the laptop logger, the pump curve analysis, and Mac double-click launchers |
 | [`vpp_pump_test/logs/`](vpp_pump_test/logs) | Measured data: two duty sweeps and one manual test, with plots, fits, and summaries |
-| [`fabrication/`](fabrication) | The laser cut file for the four-stage Kresling tower and a script that computes its folded geometry |
+| [`fabrication/`](fabrication) | The cut file for the four-stage Kresling tower and a script that computes its folded geometry |
 | [`drawings/`](drawings) | Drawing set (PDF and PNG), with editable KiCad and draw.io sources, plus the report figures (F-1 pattern, F-2 fluidic circuits) |
 | [`docs/`](docs) | Final report (Word), plus the original proposal and bill of materials (both predate the current design) |
 
@@ -59,7 +59,7 @@ These sweeps are the initial setup check and were run with water.
 
 ## Kresling tower
 
-Four hexagonal stages with alternating handedness, laser-cut from acetate. With rigid panels each stage deploys to about 29.4 mm and folds flat, twisting 45.4° between the two states. See [`fabrication/`](fabrication) for the pattern and geometry.
+Four hexagonal stages with alternating handedness, cut from acetate sheet on the Silhouette cutter we used in the course labs (a laser-cut version is planned). With rigid panels each stage deploys to about 29.4 mm and folds flat, twisting 45.4° between the two states. See [`fabrication/`](fabrication) for the pattern and geometry.
 
 ## Open items
 

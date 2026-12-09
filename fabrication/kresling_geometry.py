@@ -1,4 +1,4 @@
-"""Read the laser-cut Kresling pattern and compute its folded geometry.
+"""Read the Kresling cut pattern and compute its folded geometry.
 
 Reads the line segments from the Silhouette Studio file (.studio3), draws the
 pattern as an SVG (cut, mountain, valley), and solves the rigid-panel Kresling equations

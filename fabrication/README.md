@@ -1,10 +1,10 @@
-# Fabrication: laser-cut Kresling tower
+# Fabrication: Kresling tower
 
 ![Kresling pattern](../drawings/png/F-1_kresling_pattern.png)
 
 | File | What it is |
 |---|---|
-| [`Kresling_Array_Option_3_ABAB.studio3`](Kresling_Array_Option_3_ABAB.studio3) | The cut file we laser-cut the acetate sheets from (Silhouette Studio) |
+| [`Kresling_Array_Option_3_ABAB.studio3`](Kresling_Array_Option_3_ABAB.studio3) | The cut file (Silhouette Studio) we used to cut the acetate sheets on the cutter from the course labs. For this proof of concept we did not use a laser cutter; that is the next step. |
 | [`kresling_geometry.py`](kresling_geometry.py) | Reads the cut file, prints the folded geometry, and saves a preview SVG |
 | [`kresling_pattern_ABAB.svg`](kresling_pattern_ABAB.svg) | Preview of the pattern made by the script. It is not to scale, so cut from the .studio3 file. |
 
