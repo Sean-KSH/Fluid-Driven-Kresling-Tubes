@@ -14,23 +14,11 @@
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage{enumitem}
 \usepackage{xcolor}
-\usepackage{tikz}
-\usepackage[americanresistors]{circuitikz}
-\usepackage{pgfplots}
-\pgfplotsset{compat=1.18}
-\usepgfplotslibrary{groupplots}
-\usetikzlibrary{arrows.meta}
 \usepackage{microtype}
 \usepackage[hidelinks]{hyperref}
 \usepackage{authblk}
 
-\graphicspath{{../drawings/png/}{../vpp_pump_test/logs/}}
-% Figure colors, shared by all figures in figures/
-\definecolor{cutcolor}{RGB}{40,140,60}
-\definecolor{mountaincolor}{RGB}{200,40,40}
-\definecolor{valleycolor}{RGB}{35,70,200}
-\definecolor{plotblue}{RGB}{31,80,170}
-\definecolor{plotred}{RGB}{190,45,40}
+\graphicspath{{../drawings/png/}}
 \setlist{nosep,leftmargin=*}
 \setlength{\bibsep}{2pt}
 \renewcommand{\arraystretch}{1.15}
@@ -106,7 +94,7 @@ Our pattern is a tower of four hexagonal ($n = 6$) Kresling stages on one flat s
 
 \begin{figure*}[t]
   \centering
-  \input{figures/fig_pattern.tex}
+  \includegraphics[width=4.99in]{F-1_kresling_pattern.png}
   \caption{Cut pattern for the four-stage tower, drawn from our cut file. Stages are labeled by handedness (A, B). Green lines are cut; red lines are scored mountain folds (polygon edges and short diagonals); dashed blue lines are scored valley folds (long diagonals). The glue tab is on the right, the end tabs are along the top and bottom, and the two hexagonal end caps are cut separately.}
   \label{fig:pattern}
 \end{figure*}
@@ -157,8 +145,8 @@ Figure~\ref{fig:energy}a shows the result. The energy is zero at $h = 0$ and $h 
 
 \begin{figure*}[t]
   \centering
-  \input{figures/fig_energy.tex}
-  \caption{Bar-and-hinge model of one stage of our tower (stretching only, fold stiffness neglected). (a) Stretching energy per unit $EA$, minimized over twist at each height: two zero-energy states at the folded and deployed heights, separated by a barrier. (b) Pressure needed to hold each height from Eq.~(1), normalized by its peak $P_\text{up}$. Code: \texttt{fabrication/kresling\_energy.py}.}
+  \includegraphics[width=6.8in]{F-3_kresling_energy.png}
+  \caption{Bar-and-hinge model of one stage of our tower (stretching only, fold stiffness neglected). (a) Stretching energy per unit $EA$, minimized over twist at each height: two zero-energy states at the folded and deployed heights, separated by a barrier. (b) Pressure needed to hold each height from Eq.~(1), normalized by its peak $P_\text{up}$. Model: \texttt{fabrication/kresling\_energy.py}.}
   \label{fig:energy}
 \end{figure*}
 
@@ -197,14 +185,14 @@ The working fluid is CryoFuel \fillin{confirm product name}, a premixed coolant 
 
 \begin{figure}[t]
   \centering
-  \input{figures/fig_schematic.tex}
+  \includegraphics[width=\columnwidth]{E-1_pump_control_schematic.png}
   \caption{Pump control and sensing circuit. $R_1$ and $R_2$ protect the Arduino if the PWM and tach wires are swapped, $R_3$ pulls up the open-collector tach output, and $R_4$ with the NTC thermistor RT1 forms the temperature divider. The pump's motor and its 12\,V supply are not drawn; the supply's ground is tied to Arduino GND.}
   \label{fig:schematic}
 \end{figure}
 
 \begin{figure}[t]
   \centering
-  \input{figures/fig_hydraulic.tex}
+  \includegraphics[width=3.19in]{H-1_hydraulic_circuit.png}
   \caption{Fluid loop. The pump draws from an open reservoir and feeds the sealed tower; the dashed return line applies if fluid flows through the tower rather than ending in it.}
   \label{fig:hydraulic}
 \end{figure}
@@ -242,7 +230,7 @@ We also found that the pump runs at full speed for about 2\,s whenever the Ardui
 
 \begin{figure}[t]
   \centering
-  \input{figures/fig_pump.tex}
+  \includegraphics[width=\columnwidth]{T-1_pump_curve.png}
   \caption{Pump speed against PWM duty, averaged over two sweeps on December 3. The two sweeps agree within 7\,RPM at every step.}
   \label{fig:pump}
 \end{figure}

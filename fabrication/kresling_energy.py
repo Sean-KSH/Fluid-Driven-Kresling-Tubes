@@ -13,11 +13,11 @@ which is exact because all vertices lie in the two end planes.
 
     python fabrication/kresling_energy.py
 
-Saves drawings/png/F-3_kresling_energy.png and prints the class checks.
+Prints the stable heights, the barrier, the snap-through height, and the class
+checks. The report figure (drawings/png/F-3_kresling_energy.png) shows these curves.
 """
 
 import math
-from pathlib import Path
 
 import numpy as np
 
@@ -27,7 +27,6 @@ H_flat, s = 31.8, 10.73      # stage height and vertex offset in the flat sheet 
 b0 = math.hypot(s, H_flat)   # short diagonal
 c0 = math.hypot(a + s, H_flat)
 R = a / (2 * math.sin(math.pi / n))
-OUT = Path(__file__).resolve().parent.parent / "drawings" / "png" / "F-3_kresling_energy.png"
 
 
 def bars(h, t):
@@ -90,30 +89,6 @@ def main():
     C = 180 - A - B
     print(f"Panel angles: {A:.1f}, {B:.1f}, {C:.1f} deg; vertex sum = {2*(A+B+C):.0f} deg; "
           f"Kawasaki alternating sum = {A - B + C - A + B - C:.0f}")
-
-    import matplotlib
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.2, 2.7))
-    ax1.plot(hs, U, color="#1f3fd6")
-    ax1.axvline(hs[ib], color="0.6", ls=":", lw=1)
-    ax1.set_xlabel("Stage height h (mm)"); ax1.set_ylabel("Stretching energy U/EA (mm)")
-    ax1.set_title("(a) Energy of one stage", fontsize=9)
-    ax1.annotate("folded", (0, 0), (1, U.max() * 0.08), fontsize=8)
-    ax1.annotate("deployed", (hd, 0.001), (hd - 6, U.max() * 0.2), fontsize=8, ha="center", arrowprops=dict(arrowstyle="->", lw=0.7))
-    ax1.annotate("barrier", (hs[ib], U[ib]), (hs[ib] - 7, U[ib] * 1.25), fontsize=8, ha="center", arrowprops=dict(arrowstyle="->", lw=0.7))
-    ax2.plot(hs, P / np.nanmax(P[hs < hs[ib]]), color="#d62728")
-    ax2.axhline(0, color="0.6", lw=0.8)
-    ax2.axvline(hs[ip], color="0.6", ls=":", lw=1)
-    ax2.set_ylim(-1.6, 1.2)
-    ax2.set_xlabel("Stage height h (mm)"); ax2.set_ylabel(r"$P / P_{\mathrm{up}}$")
-    ax2.set_title("(b) Pressure needed, Eq. (1)", fontsize=9)
-    for ax in (ax1, ax2):
-        ax.tick_params(labelsize=8); ax.xaxis.label.set_size(8); ax.yaxis.label.set_size(8)
-        ax.grid(alpha=0.25)
-    fig.tight_layout()
-    fig.savefig(OUT, dpi=250)
-    print(f"Saved {OUT}")
 
 
 if __name__ == "__main__":
