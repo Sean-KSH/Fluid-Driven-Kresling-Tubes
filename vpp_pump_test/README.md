@@ -10,6 +10,7 @@ Click Upload. Then close the Serial Monitor if it is open.
 
 Double-click `Start Pump Logger.command`.
 It finds the Arduino by itself and saves a CSV in the logs folder.
+Each row has the duty, RPM, and the pump temperature in C (`temp_c`, or `nan` if the sensor is unplugged).
 
 | Command | What it does |
 |---|---|
@@ -17,6 +18,7 @@ It finds the Arduino by itself and saves a CSV in the logs folder.
 | `sweep 10` | 0 to 100% in 10% steps, 10 s each |
 | `stop` | 0% |
 | `ppr 2` | Tach pulses per revolution |
+| `toff -0.4` | Temperature offset in C (after checking against a thermometer) |
 | `q` | Quit (sets 0% first) |
 
 ## 3. Duty sweep (one click)
@@ -42,6 +44,8 @@ See the sketch header for details.
 * Pump SATA power -> 12 V supply. Supply ground -> Arduino GND.
 * PWM wire -> 1k -> D11.
 * Tach wire -> 1k -> D3, and 10k from D3 to 5V.
+* Temperature sensor (2-wire 10k NTC thermistor, either way round): 5V -> 10k fixed resistor -> A0 -> thermistor -> GND.
+  The sketch assumes 10k at 25 C with B = 3435, which is standard for PC water-cooling sensors. If the sensor's datasheet says otherwise, change `THERM_R25` and `THERM_B` at the top of the sketch.
 
 ## Requirements
 

@@ -26,6 +26,7 @@ Team: Mark, Sean, Josh. Princeton University, Fall 2026.
 | R2 | 1k | Pump tach wire to D3 |
 | R3 | 10k | D3 to 5V (tach pull-up) |
 | J1 | 12 V isolated wall adapter | Negative terminal tied to Arduino GND |
+| RT1 | 10k NTC temperature sensor on the pump | A0 to GND, with a 10k fixed resistor (R4) from 5V to A0 |
 
 R1 and R2 limit the current to a few mA if the PWM and tach wires are swapped. Nothing from the 12 V side connects to the Arduino's 5V pin. The full schematic is sheet E-1 in [`drawings/Kresling_Actuation_Drawing_Set_RevB.pdf`](drawings/Kresling_Actuation_Drawing_Set_RevB.pdf).
 

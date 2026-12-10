@@ -1,4 +1,4 @@
-"""Control the VPP pump test sketch and log its RPM to a CSV file.
+"""Control the VPP pump test sketch and log its RPM and temperature to a CSV file.
 
   python pump_logger.py                 (finds the Arduino's port on its own)
   python pump_logger.py --port /dev/cu.usbmodem1101 --out apex_test.csv
@@ -11,6 +11,7 @@ While it runs, type a command and press Enter:
   sweep 10    0 to 100% in 10% steps, 10 s each
   stop        duty to 0%
   ppr 2       tach pulses per revolution
+  toff -0.4   temperature offset in C (after checking against a thermometer)
   ?           the sketch's help
   q           quit (sets the pump to 0% first)
 
@@ -49,7 +50,7 @@ def find_port(list_ports):
         print("More than one possible Arduino port: " + ", ".join(p.device for p in good))
         print("Using %s. Pass --port to pick another." % good[0].device)
     return good[0].device if good else None
-DATA_COLS = ["time_ms", "target_pct", "duty_pct", "tach_hz", "rpm"]
+DATA_COLS = ["time_ms", "target_pct", "duty_pct", "tach_hz", "rpm", "temp_c"]
 
 
 def main():
@@ -119,18 +120,20 @@ def main():
             if line.startswith("time_ms"):
                 continue   # the sketch's own header
             parts = line.split(",")
+            if len(parts) == len(DATA_COLS) - 1:
+                parts.append("")   # older sketch without the temperature column
             if len(parts) != len(DATA_COLS):
                 log(note="unparsed: " + line)
                 continue
             log(parts)
             rows[0] += 1
             try:
-                data.append([float(v) for v in parts])
+                data.append([float(v) if v else float("nan") for v in parts])
             except ValueError:
                 pass
             if not args.quiet:
-                print("  %s  duty %5s%%  (target %5s%%)  %6s rpm"
-                      % (datetime.now().strftime("%H:%M:%S"), parts[2], parts[1], parts[4]))
+                print("  %s  duty %5s%%  (target %5s%%)  %6s rpm  %6s C"
+                      % (datetime.now().strftime("%H:%M:%S"), parts[2], parts[1], parts[4], parts[5] or "-"))
 
     t = threading.Thread(target=reader, daemon=True)
     t.start()
