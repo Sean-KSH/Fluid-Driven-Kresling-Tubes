@@ -238,17 +238,19 @@ We also found that the pump runs at full speed for about 2\,s whenever the Ardui
   \label{fig:pump}
 \end{figure}
 
-\subsection{Actuation}
-The tower actuated under pump control in every test (Fig.~\ref{fig:stills}). At rest it sat partly folded, about 50\,mm between the end caps. It did not fold flat, because the acetate springs back once the creases are released. Under flow it extended to about 100\,mm in our best run, roughly doubling in length and reaching about 85\% of the 117\,mm rigid-panel estimate from Table~\ref{tab:geometry} (Table~\ref{tab:length}). In a leakier run it reached about 80\,mm.
+\subsection{Deployment}
+The tower actuated under pump control in every test (Fig.~\ref{fig:stills}, Table~\ref{tab:length}). At rest it sat partly folded, about 50\,mm between the end caps, rather than folding flat. Under flow it extended to about 100\,mm in our best run, roughly doubling in length and reaching about 85\% of the 117\,mm rigid-panel estimate from Table~\ref{tab:geometry}. In a second run, where more fluid escaped through the wall, it reached about 80\,mm.
 
-The stages did not open all at once. In several runs the stages at the ends opened while the middle stages were still pleated, and the middle opened last (Fig.~\ref{fig:stills}b). This is the snap-through behavior predicted in Section~2.3: a stage stays folded until its pressure passes $P_\text{up}$ and then opens the rest of the way on its own. Stages also open at slightly different pressures, because the pressure drops along the tower (Eq.~\eqref{eq:loss}) and small differences from hand folding and coating change each stage's barrier. When fully deployed, the panels bulged outward instead of staying flat, giving the tower a rounded shape. This bulging is the non-rigid panel bending that the rigid model leaves out, and it is one reason the tower stopped short of 117\,mm. When the pump was switched off, \fillin{what happened: did it collapse on its own, partway, or stay deployed?}, and repeated on-off cycles \fillin{number} deployed the tower each time.
+\subsection{Order of deployment and shape}
+The stages did not open all at once or smoothly. Each stage stayed pleated and then opened quickly, which is the snap-through behavior predicted in Section~2.3. In several runs the two end stages opened first while the middle stages were still pleated, and the middle opened last (Fig.~\ref{fig:stills}b). Once fully deployed, the panels bulged outward instead of staying flat, giving the tower a rounded shape (Fig.~\ref{fig:stills}c). We compare these observations with the models in Section~5.1.
 
-The coating was not leak-free. With the pump running, thin jets of water came out of the wall, mostly along the stage boundaries, and some fluid seeped out near the end caps (Fig.~\ref{fig:stills}d). The leaks did not stop the tower from deploying, but they lowered the pressure inside it and likely kept it from opening fully, as in the leakier run.
+\subsection{Repeated cycles}
+In the on-off tests, switching the pump to 100\% duty deployed the tower each time over \fillin{number} cycles. When the pump was switched off, \fillin{what happened: did it collapse on its own, partway, or stay deployed?}. At constant duty \fillin{duties used}, the tower \fillin{held its length / drifted}. Some fluid leaked from the stage boundaries and end caps during every run (Fig.~\ref{fig:stills}d), but it did not stop the tower from deploying.
 
 \begin{figure*}[t]
   \centering
   \includegraphics[width=0.72\textwidth]{F-4_actuation_stills.png}
-  \caption{Video stills of the sealed tower under pump flow with dyed water, scaled so the end caps are the same size in every panel. (a) At rest, partly folded. (b) Partly deployed: the end stages have opened while the middle stages are still pleated. (c) Fully deployed; the panels bulge outward. (d) Thin jets leaking from the stage boundaries during a run. Lengths are measured between the end caps using the cap as a scale bar and are accurate to about 10\%.}
+  \caption{Video stills of the sealed tower under pump flow with dyed water, scaled so the end caps are the same size in every panel. (a) At rest, partly folded. (b) Partly deployed: the end stages have opened while the middle stages are still pleated. (c) Fully deployed; the panels bulge outward. (d) Fluid escaping at the stage boundaries during a run. Lengths are measured between the end caps using the cap as a scale bar and are accurate to about 10\%.}
   \label{fig:stills}
 \end{figure*}
 
@@ -264,7 +266,7 @@ The coating was not leak-free. With the pump running, thin jets of water came ou
     At rest (folded) & $\approx 50$ & $\approx 0$ \\
     Partly deployed & $\approx 70$ & \\
     Deployed, best run & $\approx 100$ & 117 \\
-    Deployed, leakier run & $\approx 80$ & 117 \\
+    Deployed, second run & $\approx 80$ & 117 \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -275,7 +277,7 @@ Measured against our goals, the project worked as a proof of concept. The acetat
 Where the tower did not match our predictions is just as useful, because each difference shows something the models in Section~2 leave out. Those differences also shape the two problems we would work on next: switching the tower between states on purpose, and keeping it from leaking.
 
 \subsection{Comparison with the models}
-\paragraph{The tower stopped short of full length.} Our best run reached about 100\,mm, 85\% of the 117\,mm rigid-panel estimate, and the gap is larger than our 10\% measurement error. In the bar model, a stage that passes its energy barrier opens all the way to 29.4\,mm, so extra pressure alone should not change the deployed length. We think the main cause is the bulging in Fig.~\ref{fig:stills}c. The rigid model treats each panel as a flat triangle, but under pressure the panels bow outward like membranes and the tower becomes rounder. A curved panel draws its corners slightly closer together than a flat one, so each stage ends up shorter than its rigid height. The epoxy also stiffens the creases, which may keep a coated stage from settling into its fully deployed shape. The leakier run, which only reached about 80\,mm, is different: with less pressure inside, some stages probably never passed $P_\text{up}$ and stayed partly open.
+\paragraph{The tower stopped short of full length.} Our best run reached about 100\,mm, 85\% of the 117\,mm rigid-panel estimate, and the gap is larger than our 10\% measurement error. In the bar model, a stage that passes its energy barrier opens all the way to 29.4\,mm, so extra pressure alone should not change the deployed length. We think the main cause is the bulging in Fig.~\ref{fig:stills}c. The rigid model treats each panel as a flat triangle, but under pressure the panels bow outward like membranes and the tower becomes rounder. A curved panel draws its corners slightly closer together than a flat one, so each stage ends up shorter than its rigid height. The epoxy also stiffens the creases, which may keep a coated stage from settling into its fully deployed shape. The second run, which leaked more and only reached about 80\,mm, is different: with less pressure inside, some stages probably never passed $P_\text{up}$ and stayed partly open.
 
 \paragraph{The tower did not fold flat.} The rigid model folds each stage to zero height, but at rest our tower was about 50\,mm long. Figure~\ref{fig:energy}a already hints at why. With stretching alone, the folded state sits in a very shallow energy well, so very little holds a stage closed. In the real tower, the scored acetate springs back once released, and if the epoxy cured while the tower was partly open, the coating would lock in that shape. This halved our usable stroke, and it matters for a radiator, which needs to pack as small as possible. The folded state would need to be made stable on purpose, either through a geometry with a deeper folded well, as Rao et al.\ did~\cite{rao2026}, or with a simple latch.
 
