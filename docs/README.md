@@ -2,7 +2,7 @@
 
 ## [Final report](CEE345_Final_Report.pdf)
 
-The report draft, written in LaTeX as a two-column research paper. Edit [`CEE345_Final_Report.tex`](CEE345_Final_Report.tex) and rebuild the PDF from this folder with `latexmk -pdf CEE345_Final_Report.tex`. Figures are pulled from `../drawings/png/` and `../vpp_pump_test/logs/`. Blue text in the PDF is a placeholder and red italic text is guidance; both are defined at the top of the .tex file.
+The report draft, written in LaTeX as a two-column research paper. Edit [`CEE345_Final_Report.tex`](CEE345_Final_Report.tex) and rebuild the PDF from this folder with `latexmk -pdf CEE345_Final_Report.tex`. The figures are drawn in LaTeX (TikZ, pgfplots, and circuitikz) from the files in [`figures/`](figures), so their fonts match the text. The pump curve reads the sweep summaries in `../vpp_pump_test/logs/` directly; run `python figures/make_figure_data.py` to regenerate the pattern lines and energy data. Blue text in the PDF is a placeholder and red italic text is guidance; both are defined at the top of the .tex file.
 
 ## Starting documents
 

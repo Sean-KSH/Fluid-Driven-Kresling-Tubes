@@ -1,0 +1,27 @@
+% Pump speed against PWM duty, two sweeps on December 3 (data: vpp_pump_test/logs).
+\begin{tikzpicture}
+\begin{axis}[
+    width=\columnwidth, height=5.2cm,
+    xmin=-4, xmax=104, ymin=2000, ymax=4250,
+    xtick={0,20,...,100}, ytick={2000,2500,...,4000},
+    yticklabel style={/pgf/number format/1000 sep={}},
+    xlabel={PWM duty (\%)}, ylabel={Pump speed (RPM)},
+    label style={font=\small}, tick label style={font=\footnotesize},
+    legend style={font=\footnotesize, draw=none, fill=none, at={(0.98,0.03)}, anchor=south east, row sep=-1pt},
+    legend cell align=left,
+    grid=major, grid style={line width=0.2pt, draw=gray!25},
+    axis line style={line width=0.4pt}, tick style={line width=0.4pt},
+  ]
+  \addplot[domain=10:70, samples=2, dashed, line width=0.6pt, color=black!60] {23.2*x + 2268};
+  \addlegendentry{fit, 10--70\%: $23.2\,d + 2268$}
+  \addplot[only marks, mark=*, mark size=1.3pt, color=plotblue]
+    table[x=duty_pct, y=mean_rpm, col sep=comma] {../vpp_pump_test/logs/pump_curve_duty_rpm_20261203_182355_summary.csv};
+  \addlegendentry{sweep 1}
+  \addplot[only marks, mark=square, mark size=2.2pt, color=plotred, line width=0.5pt]
+    table[x=duty_pct, y=mean_rpm, col sep=comma] {../vpp_pump_test/logs/pump_curve_duty_rpm_20261203_183551_summary.csv};
+  \addlegendentry{sweep 2}
+  \draw[line width=0.3pt, color=black!50] (axis cs:80,3985) -- (axis cs:100,3985);
+  \node[font=\footnotesize, anchor=north] at (axis cs:89,3930) {top $\approx$ 3985};
+  \node[font=\footnotesize, anchor=west] at (axis cs:2,2150) {idle 2209 at 0\%};
+\end{axis}
+\end{tikzpicture}

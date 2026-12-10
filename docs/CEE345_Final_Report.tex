@@ -14,11 +14,23 @@
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage{enumitem}
 \usepackage{xcolor}
+\usepackage{tikz}
+\usepackage[americanresistors]{circuitikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots}
+\usetikzlibrary{arrows.meta}
 \usepackage{microtype}
 \usepackage[hidelinks]{hyperref}
 \usepackage{authblk}
 
 \graphicspath{{../drawings/png/}{../vpp_pump_test/logs/}}
+% Figure colors, shared by all figures in figures/
+\definecolor{cutcolor}{RGB}{40,140,60}
+\definecolor{mountaincolor}{RGB}{200,40,40}
+\definecolor{valleycolor}{RGB}{35,70,200}
+\definecolor{plotblue}{RGB}{31,80,170}
+\definecolor{plotred}{RGB}{190,45,40}
 \setlist{nosep,leftmargin=*}
 \setlength{\bibsep}{2pt}
 \renewcommand{\arraystretch}{1.15}
@@ -94,8 +106,8 @@ Our pattern is a tower of four hexagonal ($n = 6$) Kresling stages on one flat s
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.78\textwidth]{F-1_kresling_pattern.png}
-  \caption{Cut pattern for the four-stage tower, with stages labeled by handedness, the glue and end tabs, and the two hexagonal end caps. Green lines are cut; red lines are scored mountain folds (polygon edges and short diagonals); blue lines are scored valley folds (long diagonals).}
+  \input{figures/fig_pattern.tex}
+  \caption{Cut pattern for the four-stage tower, drawn from our cut file. Stages are labeled by handedness (A, B). Green lines are cut; red lines are scored mountain folds (polygon edges and short diagonals); dashed blue lines are scored valley folds (long diagonals). The glue tab is on the right, the end tabs are along the top and bottom, and the two hexagonal end caps are cut separately.}
   \label{fig:pattern}
 \end{figure*}
 
@@ -145,7 +157,7 @@ Figure~\ref{fig:energy}a shows the result. The energy is zero at $h = 0$ and $h 
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.82\textwidth]{F-3_kresling_energy.png}
+  \input{figures/fig_energy.tex}
   \caption{Bar-and-hinge model of one stage of our tower (stretching only, fold stiffness neglected). (a) Stretching energy per unit $EA$, minimized over twist at each height: two zero-energy states at the folded and deployed heights, separated by a barrier. (b) Pressure needed to hold each height from Eq.~(1), normalized by its peak $P_\text{up}$. Code: \texttt{fabrication/kresling\_energy.py}.}
   \label{fig:energy}
 \end{figure*}
@@ -179,21 +191,21 @@ The tower has four leak paths: the closing seam along the glue tab, each end cap
 For every method we record the epoxy type and cure time \fillin{epoxy product and cure time}, and we weigh each tower before and after coating so the amount of epoxy can be compared across methods. Each tower then goes through the same checks: whether it still folds by hand, a leak test with dyed water at a fixed duty for \fillin{ }\,minutes while watching for dye at the seam, ends, and creases, the lowest duty that produces visible motion, and the number of extend and release cycles before a leak appears. The lowest duty to move is our indirect measure of how much stiffness the coating added, since by Eq.~\eqref{eq:pressure} a stiffer tower needs more pressure to deploy.
 
 \subsection{Pump and control system}
-The pump is an Alphacool VPP Apex (12\,V, 4-pin PWM with tach output)~\cite{alphacool}, powered by a 12\,V wall adapter whose negative terminal is tied to the Arduino ground. An Arduino Mega 2560 drives the PWM input at 25\,kHz and counts tach pulses (two per revolution). The datasheet does not give the signal pinout, so we identified the PWM and tach wires with a multimeter and put a 1\,k$\Omega$ resistor in series with each, so that swapping them by mistake cannot damage the Arduino. A 10\,k$\Omega$ pull-up gives the open-collector tach output a clean signal (Fig.~\ref{fig:schematic}).
+The pump is an Alphacool VPP Apex (12\,V, 4-pin PWM with tach output)~\cite{alphacool}, powered by a 12\,V wall adapter whose negative terminal is tied to the Arduino ground. An Arduino Mega 2560 drives the PWM input at 25\,kHz and counts tach pulses (two per revolution). The datasheet does not give the signal pinout, so we identified the PWM and tach wires with a multimeter and put a 1\,k$\Omega$ resistor in series with each, so that swapping them by mistake cannot damage the Arduino. A 10\,k$\Omega$ pull-up gives the open-collector tach output a clean signal (Fig.~\ref{fig:schematic}). A 10\,k NTC temperature sensor on the pump is read on A0 through a 10\,k$\Omega$ divider, so each logged row also records the fluid temperature at the pump. We log it only to observe how the fluid warms during a test; nothing is controlled from it yet.
 
 The working fluid is CryoFuel \fillin{confirm product name}, a premixed coolant made for computer liquid-cooling loops. For early tests we use water with food coloring so that flow into the tower and any leaks are easy to see. Fluid runs from a reservoir through the pump to the tower and back (Fig.~\ref{fig:hydraulic}) \fillin{confirm whether fluid flows through the tower or the tower is dead-ended}. The pump is lubricated by the fluid and should not run dry, so the loop is filled and bled first.
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\columnwidth]{E-1_pump_control_schematic.png}
-  \caption{Pump control schematic. R1 and R2 are 1\,k$\Omega$ series resistors on the PWM and tach lines; R3 is the 10\,k$\Omega$ tach pull-up.}
+  \input{figures/fig_schematic.tex}
+  \caption{Pump control and sensing circuit. $R_1$ and $R_2$ protect the Arduino if the PWM and tach wires are swapped, $R_3$ pulls up the open-collector tach output, and $R_4$ with the NTC thermistor RT1 forms the temperature divider. The pump's motor and its 12\,V supply are not drawn; the supply's ground is tied to Arduino GND.}
   \label{fig:schematic}
 \end{figure}
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\columnwidth]{H-1_hydraulic_circuit.png}
-  \caption{Hydraulic circuit.}
+  \input{figures/fig_hydraulic.tex}
+  \caption{Fluid loop. The pump draws from an open reservoir and feeds the sealed tower; the dashed return line applies if fluid flows through the tower rather than ending in it.}
   \label{fig:hydraulic}
 \end{figure}
 
@@ -230,8 +242,8 @@ We also found that the pump runs at full speed for about 2\,s whenever the Ardui
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=0.95\columnwidth]{pump_curve_comparison.png}
-  \caption{Pump speed against PWM duty for two sweeps on December 3.}
+  \input{figures/fig_pump.tex}
+  \caption{Pump speed against PWM duty for two sweeps on December 3, with the linear fit over 10 to 70\% duty. The two sweeps overlap within 7\,RPM.}
   \label{fig:pump}
 \end{figure}
 

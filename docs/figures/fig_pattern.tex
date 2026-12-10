@@ -1,0 +1,22 @@
+% Cut pattern for the four-stage ABAB tower, drawn from the cut file (pattern_lines.tex).
+\begin{tikzpicture}[x=0.42mm,y=0.42mm,
+    cut/.style={draw=cutcolor,line width=0.6pt},
+    mountain/.style={draw=mountaincolor,line width=0.5pt},
+    valley/.style={draw=valleycolor,line width=0.5pt,dash pattern=on 2.2pt off 1.4pt},
+    lab/.style={font=\footnotesize}]
+  \input{figures/pattern_lines.tex}
+  % stage labels
+  \foreach \y/\s in {125.2/A, 93.4/B, 61.6/A, 29.8/B}
+    \node[lab,font=\footnotesize\bfseries,anchor=east] at (84,\y) {\s};
+  \node[lab,align=center] at (25.4,117.1) {end\\cap};
+  \node[lab,align=center] at (27.1,22.0) {end\\cap};
+  % dimensions
+  \draw[|<->|,line width=0.4pt] (86.25,-6) -- node[lab,below=1pt] {$a = 25.4$ mm} (111.65,-6);
+  \draw[|<->|,line width=0.4pt] (262,109.22) -- node[lab,right=1pt] {31.8 mm} (262,141.02);
+  % legend
+  \begin{scope}[shift={(60,-24)}]
+    \draw[cut] (0,0) -- (12,0);       \node[lab,anchor=west] at (13,0) {cut};
+    \draw[mountain] (40,0) -- (52,0); \node[lab,anchor=west] at (53,0) {mountain (scored)};
+    \draw[valley] (118,0) -- (130,0); \node[lab,anchor=west] at (131,0) {valley (scored)};
+  \end{scope}
+\end{tikzpicture}
