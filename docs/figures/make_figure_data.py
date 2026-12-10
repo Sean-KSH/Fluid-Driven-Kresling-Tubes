@@ -4,8 +4,7 @@
 
 - pattern_lines.tex: the cut and fold lines from the cut file, as TikZ paths
 - energy.csv: stage energy and pressure against height (fabrication/kresling_energy.py)
-
-The pump curve figure reads the sweep summaries in vpp_pump_test/logs directly.
+- pump_avg.csv: pump speed at each duty step, averaged over the sweeps in vpp_pump_test/logs
 """
 
 import csv
@@ -57,6 +56,23 @@ def energy():
     print("energy.csv: barrier U/EA = %.4f mm at h = %.1f mm" % (U.max() if False else U[hs < 28].max(), hs[np.argmax(np.where(hs < 28, U, 0))]))
 
 
+def pump():
+    logs = REPO / "vpp_pump_test" / "logs"
+    files = sorted(logs.glob("pump_curve_duty_rpm_*_summary.csv"))
+    steps = {}
+    for fpath in files:
+        with open(fpath) as f:
+            for r in csv.DictReader(f):
+                steps.setdefault(float(r["duty_pct"]), []).append(float(r["mean_rpm"]))
+    with open(HERE / "pump_avg.csv", "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["duty_pct", "rpm"])
+        for d in sorted(steps):
+            w.writerow(["%g" % d, "%.1f" % (sum(steps[d]) / len(steps[d]))])
+    print("pump_avg.csv: averaged %d sweeps" % len(files))
+
+
 if __name__ == "__main__":
     pattern()
     energy()
+    pump()
