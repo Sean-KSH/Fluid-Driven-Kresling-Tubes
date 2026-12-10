@@ -60,7 +60,7 @@ Data centers have become critical infrastructure for AI, and they face environme
 Origami has a long record in space structures because it packs large areas into small volumes with little drive machinery~\cite{yue2023}. Folded sheet structures are also light: as an origami structure is scaled up, its weight grows with length squared rather than length cubed, because it is built from thin sheets~\cite{sung2024}. The difficulty for a radiator is that it has to carry fluid, and fluid lines that cross fold lines are bent every time the structure folds. Grinham et al.\ built origami panels with fluid channels for radiant cooling of buildings, but at about 100\,W, far below what a data center needs~\cite{grinham2020}.
 
 \subsection{Fluid-driven Kresling tubes}
-The Kresling pattern comes from the way thin cylinders buckle under twist~\cite{kresling2008}. Folded from a flat sheet whose two edges are joined, it forms a tube of triangular panels that shortens and twists along its axis. Kresling cells belong to a family of bellows-type origami that are not rigid-foldable: their panels bend slightly as they move, which lets them stretch, shrink, and twist, and lets their stiffness be tuned through geometry~\cite{sung2024}. Depending on geometry, a Kresling cell can also be bistable, snapping between a folded and a deployed state~\cite{rao2026,bhovad2019}. Snap-through like this gives origami a binary, switch-like response~\cite{sung2024}.
+The Kresling pattern comes from the way thin cylinders buckle under twist~\cite{kresling2008}. Folded from a flat sheet whose two edges are joined, it forms a tube of triangular panels that shortens and twists along its axis. Kresling cells belong to a family of bellows-type origami that are not rigid-foldable: their panels bend slightly as they move, which lets them stretch, shrink, and twist, and lets their stiffness be tuned through geometry~\cite{sung2024}. Depending on geometry, a Kresling cell can also be bistable, snapping between a folded and a deployed state~\cite{rao2026,bhovad2019}. In class we designed Kresling units this way in Labs~6 and~7, choosing a deployed and a folded height and letting the crease lengths follow from them~\cite{lang2018,cee345labs}. Snap-through like this gives origami a binary, switch-like response~\cite{sung2024}.
 
 Origami robots are commonly actuated thermally, magnetically, or with fluid~\cite{sung2024}. Shape memory actuators are usually slow, often below 3\,Hz. Magnetic actuation needs no contact and suits small devices that cannot carry their own power. It has been used to drive Kresling robots without tethers~\cite{novelino2020}, and recent work drove a four-cell Kresling stack through all 16 of its stable states with a single magnet by giving each cell a different energy barrier~\cite{rao2026}. Fluid can instead be pumped through the folded structure, which gives faster and more controllable actuation~\cite{sung2024}. Earlier fluidic origami used separate pouches, channels, or an outer skin to hold the fluid~\cite{sung2024,li2015,li2017}, and Kresling actuators have also been driven pneumatically~\cite{bhovad2019,mensah2024}.
 
@@ -113,6 +113,8 @@ where $R$ is the polygon radius (equal to $a$ for a hexagon), $h$ is the stage h
 \end{equation}
 which has two solutions: $\theta = 37.3^\circ$ with $h = 29.4$\,mm (deployed) and $\theta = 82.7^\circ$ with $h \approx 0$ (folded flat). These are the only two heights where the panels fit without stretching. In between, the panels have to strain, and that strain is the energy barrier that can make a stage bistable. Each stage twists $45.4^\circ$ between the two states. Because adjacent stages have opposite handedness, their twists cancel when all four fold together, so the end caps do not rotate relative to each other and the tubing at the ends is not twisted (Table~\ref{tab:geometry}).
 
+\paragraph{Checks from the course.} The pattern passes the conditions we used in class. It is cut from a flat sheet, so every interior vertex is developable: each one is surrounded by six panel corners (two each of $30.0^\circ$, $41.4^\circ$, and $108.6^\circ$) that sum to $360^\circ$, and the discrete Gaussian curvature $2\pi - \sum\gamma_i$ is zero. At each interior vertex the polygon edges and short diagonals give four mountain folds and the long diagonals give two valley folds, so Maekawa's theorem, $M - V = 2$, holds. The alternating sum of the six angles is zero, so Kawasaki's theorem holds as well, which is consistent with the tower folding completely flat. We checked all 15 interior vertices of the cut pattern, including those where an A stage meets a B stage, and every one passes all three checks. Lang's design rules from the Kresling labs require the two twist angles to satisfy $\theta_0 + \theta_1 = \pi - 2\pi/n$, which our values meet ($82.7^\circ + 37.3^\circ = 120^\circ$), and require $|(H/a)^2 - (H_0/a)^2| \le \cot^2(\pi/n)$ for a two-state design. With $H = 29.4$\,mm and $H_0 = 0$ the left side is 1.34, below the limit of 3~\cite{lang2018,cee345labs}. Finally, the tower is \emph{not} rigid-foldable: rigid panels fit only at the two heights above, so moving between them forces the panels to deform. This is exactly the non-rigid behavior that makes a Kresling stage bistable. Stacking stages of alternating handedness so their twists cancel is the same idea tested in the Kresling question on the 2025 midterm.
+
 \begin{table}[t]
   \centering
   \caption{Kresling tower geometry. Values marked * come from Eq.~\eqref{eq:kresling} with rigid panels.}
@@ -135,6 +137,18 @@ which has two solutions: $\theta = 37.3^\circ$ with $h = 29.4$\,mm (deployed) an
     \bottomrule
   \end{tabular}
 \end{table}
+
+\subsection{Bistability and the snap-through pressure}
+To see what Eq.~\eqref{eq:pressure} predicts for our tower, we built a simple bar-and-hinge model of one stage, following the approach from class~\cite{filipov2017,liu2017}. The top hexagon rises by $h$ and twists by $\theta$ over a fixed bottom hexagon. The panel diagonals $b$ and $c$ act as bars with axial stiffness $EA$ and the polygon edges stay rigid. For each height we choose the twist that minimizes the stretching energy, which is the path the panels take between the two states. Fold stiffness is left out for now, so the barrier comes only from panel stretching. The stage volume comes from the prismatoid formula $V = \tfrac{h}{6}(A_\text{top} + A_\text{bot} + 4A_\text{mid})$, which is exact here because every vertex lies in one of the two end planes.
+
+Figure~\ref{fig:energy}a shows the result. The energy is zero at $h = 0$ and $h = 29.4$\,mm, matching the rigid solutions of Eq.~\eqref{eq:kresling}, with a barrier at $h \approx 21$\,mm. The pressure from Eq.~\eqref{eq:pressure} (Fig.~\ref{fig:energy}b) peaks at $h \approx 16$\,mm, at a value we call $P_\text{up}$, and turns negative past the barrier. So once the fluid pressure exceeds $P_\text{up}$, a stage should open the rest of the way on its own and stay deployed. The model also shows that the folded well is very shallow: with stretching alone, almost nothing holds the stage flat. In the real tower the fold stiffness and the acetate's tendency to stay creased hold it there, and the epoxy coating adds to that stiffness, which is one more reason the sealing method matters. The magnitude of $P_\text{up}$ depends on $EA$ and the fold stiffness of the coated acetate, which we have not measured, so the figure shows its shape only.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.82\textwidth]{F-3_kresling_energy.png}
+  \caption{Bar-and-hinge model of one stage of our tower (stretching only, fold stiffness neglected). (a) Stretching energy per unit $EA$, minimized over twist at each height: two zero-energy states at the folded and deployed heights, separated by a barrier. (b) Pressure needed to hold each height from Eq.~(1), normalized by its peak $P_\text{up}$. Code: \texttt{fabrication/kresling\_energy.py}.}
+  \label{fig:energy}
+\end{figure*}
 
 \section{Materials and methods}
 
@@ -266,7 +280,7 @@ We also found that the pump runs at full speed for about 2\,s whenever the Ardui
 
 \fillin{Discussion.}
 
-\paragraph{Limitations.} This was a proof of concept, cut and scored with the lab's paper-cutting setup rather than a laser cutter. Without a pressure sensor we can relate pump setting to motion, but not to pressure, so we cannot yet check Eq.~\eqref{eq:pressure} directly. The geometry in Table~\ref{tab:geometry} assumes rigid panels, while acetate panels bend. Because the pump never fully stops under PWM, it may not be able to let the tower fold back on its own, and a vent to the reservoir may be needed. Our coolant is made for computers on Earth; a radiator in orbit would need a fluid chosen for vacuum and the temperatures there.
+\paragraph{Limitations.} This was a proof of concept, cut and scored with the lab's paper-cutting setup rather than a laser cutter. Without a pressure sensor we can relate pump setting to motion, but not to pressure, so we cannot yet check Eq.~\eqref{eq:pressure} directly. The geometry in Table~\ref{tab:geometry} assumes rigid panels, and the energy model in Fig.~\ref{fig:energy} leaves out fold stiffness, while real acetate panels bend and its creases resist folding. Because the pump never fully stops under PWM, it may not be able to let the tower fold back on its own, and a vent to the reservoir may be needed. Our coolant is made for computers on Earth; a radiator in orbit would need a fluid chosen for vacuum and the temperatures there.
 
 \section{Conclusions and future work}
 \note{One paragraph once results are in: what we built, whether it met the success criterion, and what it shows about fluid-driven Kresling tubes for radiators.}
@@ -279,6 +293,7 @@ We also found that the pump runs at full speed for about 2\,s whenever the Ardui
   \item \textbf{Thermal radiation tests.} Finish the heat exchange design and measure how much heat the tower rejects folded and deployed, which was the original goal of the project.
   \item \textbf{Geometry, patterns, and materials.} In bellows-type origami, small changes in geometry can change stiffness a lot; changing one pattern angle by $1^\circ$ nearly doubled the stiffness of one bellows design~\cite{sung2024}. Varying the polygon count, stage height, twist, and sheet material would let us set how much pressure each stage needs to open.
   \item \textbf{Pressure sensing.} Add a pressure sensor so PWM settings map to measured pressure and Eq.~\eqref{eq:pressure} can be checked.
+  \item \textbf{Full bar-and-hinge model.} Extend the model in Fig.~\ref{fig:energy} with fold stiffness and the epoxy coating, using MERLIN as in the Kresling labs~\cite{liu2017}, and fit $EA$ and the fold stiffness from measured snap-through duties.
   \item \textbf{Possible extensions.} If stages are given different opening pressures, one pump could open them in a chosen order, a fluid counterpart to the single-magnet control in~\cite{rao2026}. Bistable cells that hold their state could also act as fluidic switches or memory, as in soft fluidic logic~\cite{preston2019,rothemund2018}.
 \end{itemize}
 
@@ -315,6 +330,10 @@ Code, pump data, the cut file, and drawings are at \url{https://github.com/Sean-
 \bibitem{li2017} S.~Li, D.\,M.~Vogt, D.~Rus, R.\,J.~Wood, Fluid-driven origami-inspired artificial muscles. \emph{Proc. Natl. Acad. Sci. U.S.A.} \textbf{114}, 13132--13137 (2017).
 \bibitem{mensah2024} I.\,A.~Mensah \emph{et al.}, Hold 'em and fold 'em: Towards human-scale, feedback-controlled soft origami robots. arXiv:2401.04650 (2024).
 \bibitem{alphacool} Alphacool, VPP Apex pump datasheet. \url{https://download.alphacool.com/legacy/datasheet/ENG_13339_Alphacool_VPP_Apex_Pump_datasheet.pdf}.
+\bibitem{lang2018} R.\,J.~Lang, \emph{Twists, Tilings, and Tessellations: Mathematical Methods for Geometric Origami} (CRC Press, Boca Raton, FL, 2018).
+\bibitem{cee345labs} CEE345/CEE545 Origami Engineering, Lab~6: Kresling units, and Lab~7: Kresling arrays (Princeton University, Fall 2026).
+\bibitem{filipov2017} E.\,T.~Filipov, K.~Liu, T.~Tachi, M.~Schenk, G.\,H.~Paulino, Bar and hinge models for scalable analysis of origami. \emph{Int. J. Solids Struct.} \textbf{124}, 26--45 (2017).
+\bibitem{liu2017} K.~Liu, G.\,H.~Paulino, Nonlinear mechanics of non-rigid origami: An efficient computational approach. \emph{Proc. R. Soc. A} \textbf{473}, 20170348 (2017).
 \bibitem{preston2019} D.\,J.~Preston \emph{et al.}, Digital logic for soft devices. \emph{Proc. Natl. Acad. Sci. U.S.A.} \textbf{116}, 7750--7759 (2019).
 \bibitem{rothemund2018} P.~Rothemund \emph{et al.}, A soft, bistable valve for autonomous control of soft actuators. \emph{Sci. Robot.} \textbf{3}, eaar7986 (2018).
 \end{thebibliography}

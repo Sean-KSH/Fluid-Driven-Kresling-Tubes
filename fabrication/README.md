@@ -6,6 +6,8 @@
 |---|---|
 | [`Kresling_Array_Option_3_ABAB.studio3`](Kresling_Array_Option_3_ABAB.studio3) | The Silhouette Studio file used on the Silhouette Cameo 4 from the course labs, which cut the outline and scored the fold lines in the acetate sheet. We then folded, assembled, and epoxy-coated the tower by hand. For this proof of concept we did not use a laser cutter; that is the next step. |
 | [`kresling_geometry.py`](kresling_geometry.py) | Reads the cut file, prints the folded geometry, and saves a preview SVG |
+| [`kresling_energy.py`](kresling_energy.py) | Bar-and-hinge style energy model of one stage: energy and pressure against height (report Fig. 2), plus the course checks (Maekawa, Kawasaki, Lang's two-state rule) |
+| [`KreslingCap.SLDPRT`](KreslingCap.SLDPRT), [`KreslingCap.STL`](KreslingCap.STL) | End cap CAD (SolidWorks part and STL) |
 | [`kresling_pattern_ABAB.svg`](kresling_pattern_ABAB.svg) | Preview of the pattern made by the script. It is not to scale, so cut from the .studio3 file. |
 
 ## The pattern
@@ -29,3 +31,7 @@ Four hexagonal (n = 6) Kresling stages on one sheet, with adjacent stages of opp
 Each stage twists 45.4° between the two states, and the deployed tower is about 117 mm tall with rigid panels. Between those two states the panels have to strain, which is what can make each stage bistable. Because the stages alternate handedness, their twists cancel when all four fold together, so the end caps don't rotate relative to each other.
 
 The real acetate tower will differ: the panels bend, and the folded height depends on the sheet thickness and how tightly the creases close.
+
+## Bistability
+
+`python fabrication/kresling_energy.py` treats the panel diagonals as bars and finds, for each stage height, the twist with the least stretching energy. The energy is zero at the flat and deployed heights with a barrier at about 21 mm, and the pressure needed to open a stage peaks at about 16 mm and then drops, so a stage should snap open once that pressure is passed. Fold stiffness is left out, so only the shape of the curves is meaningful. All 15 interior vertices of the pattern satisfy developability, Maekawa (M - V = 2), and Kawasaki.
