@@ -13,3 +13,6 @@ fp-info-cache
 *.fls
 *.fdb_latexmk
 *.synctex.gz
+
+# EPS conversions made by pdflatex
+*-eps-converted-to.pdf

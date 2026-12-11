@@ -13,8 +13,8 @@ Team: Mark, Sean, Josh. Princeton University, Fall 2026.
 | [`vpp_pump_test/`](vpp_pump_test) | Arduino sketch for PWM control and tach readback, the laptop logger, the pump curve analysis, and Mac double-click launchers |
 | [`vpp_pump_test/logs/`](vpp_pump_test/logs) | Measured data: two duty sweeps and one manual test, with plots, fits, and summaries |
 | [`fabrication/`](fabrication) | The cut file for the four-stage Kresling tower and a script that computes its folded geometry |
-| [`drawings/`](drawings) | Drawing set (PDF and PNG), with editable KiCad and draw.io sources, plus the report figures (E-1 circuit, H-1 fluid loop, T-1 pump curve, F-1 cut pattern, F-3 energy model) |
-| [`docs/`](docs) | Final report (LaTeX source and PDF), plus the original proposal and bill of materials (both predate the current design) |
+| [`drawings/`](drawings) | Drawing set (PDF and PNG), with editable KiCad and draw.io sources, including the report figures (E-1 circuit, F-1 cut pattern, F-4 actuation stills) |
+| [`docs/`](docs) | Final report (LaTeX source, PDF, and its other figures), plus the original proposal and bill of materials (both predate the current design) |
 
 ## Hardware
 

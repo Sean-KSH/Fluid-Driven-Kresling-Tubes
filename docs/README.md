@@ -2,7 +2,7 @@
 
 ## [Final report](CEE345_Final_Report.pdf)
 
-The report draft, written in LaTeX as a two-column research paper. Edit [`CEE345_Final_Report.tex`](CEE345_Final_Report.tex) and rebuild the PDF from this folder with `latexmk -pdf CEE345_Final_Report.tex`. The figures are the images in [`../drawings/png/`](../drawings/png) (F-1, F-3, F-4, E-1, H-1, T-1). For Overleaf, upload the .tex file and put those PNGs in a folder named `figures/`; the .tex looks in both places. Blue text in the PDF is a placeholder and red italic text is guidance; both are defined at the top of the .tex file.
+The final report, written in LaTeX as a two-column research paper. Rebuild the PDF from this folder with `latexmk -pdf CEE345_Final_Report.tex`. The cut pattern, circuit schematic, and actuation stills (F-1, E-1, F-4) come from [`../drawings/png/`](../drawings/png), and the remaining figures (MERLIN and CFD results, end caps, samples, test layout, and pump curve) are in [`figures/`](figures). For Overleaf, upload the .tex file and put all of these images in a folder named `figures/`.
 
 ## Starting documents
 

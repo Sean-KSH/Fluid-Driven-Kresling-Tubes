@@ -29,7 +29,7 @@
 % Guidance notes. Delete these lines (or redefine \note to print nothing) before submitting.
 \newcommand{\note}[1]{{\color{red!60!black}\itshape #1}}
 
-\title{\fillin{Working title:} Fluid-Driven Kresling Tubes for Deployable Radiators}
+\title{Fluid-Driven Kresling Tubes for Deployable Radiators}
 \author[1]{Sean Kim}
 \author[2]{Mark Nyevgen}
 \author[1]{Joshua (Kimyung) Song}
@@ -44,7 +44,7 @@
 \maketitle
 \vspace{-1.5em}
 \begin{abstract}
-\noindent As the demand for AI compute and cloud storage increases, major tech and aerospace industry leaders are aiming to send data centers to space. However, because there is no air to carry heat away in a vacuum, data centers in space can only reject heat by radiation. These companies need large radiators that can both sufficiently reduce thermal stress and meet the geometric and mechanical constraints of launch. Origami can provide this packing, but a radiator also has to carry fluid across its folds. In this project we expand upon previous Kresling-inspired mechanisms and exploit the multistability of the origami pattern to develop a sealed Kresling tube, such that the fluid pumped into the tube is what deploys it. The same fluid could later carry heat to the radiator surface. As a proof of concept, we cut and scored a four-stage hexagonal Kresling tower from acetate sheet, with adjacent stages of opposite handedness so that the end caps do not rotate, and sealed it with an epoxy coating. A rigid-panel analysis of the pattern predicts that each stage deploys to 29.4\,mm. The tower is driven by an Alphacool VPP Apex pump under 25\,kHz PWM control from an Arduino Mega. Pump speed follows PWM duty in a straight line from 10 to 70\% duty at 23.2\,RPM per percent, and two sweeps agree within 7\,RPM. Under pump flow the sealed tower extended from about 60 to about 100\,mm, with its stages snapping open one after another, although the epoxy coating still leaked at the stage boundaries. We then discuss further work in perfecting the switching of Kresling states via a control loop and calibration curve, as well as securing the design to prevent leaks. Lastly, we explore future applications of this concept in heat transfer, soft robotics, fluidic circuits, and stronger origami robots.
+\noindent As the demand for AI compute and cloud storage increases, major tech and aerospace industry leaders are aiming to send data centers to space. However, because there is no air to carry heat away in a vacuum, data centers in space can only reject heat by radiation. These companies need large radiators that can both reject enough heat and meet the geometric and mechanical constraints of launch. Origami can provide this packing, but a radiator also has to carry fluid across its folds. In this project, we expand upon previous Kresling-inspired mechanisms and exploit the multistability of the origami pattern to develop a sealed Kresling tube, such that the fluid pumped into the tube is what deploys it. The same fluid could later carry heat to the radiator surface. As a proof of concept, we cut and scored a four-stage hexagonal Kresling tube from acetate sheet, with adjacent stages of opposite handedness so that the end caps do not rotate, and sealed it with an epoxy coating. A simple rigid-panel analysis of the pattern predicts that each stage deploys to about 29.3\,mm. The tube is driven by an Alphacool VPP Apex pump under 25\,kHz PWM control from an Arduino Mega. Pump speed follows PWM duty in a straight line from 10 to 70\% duty at 23.2\,RPM per percent, and two sweeps agree within 7\,RPM. Under pump flow, the sealed tube extended from about 60 to about 100\,mm, with its stages snapping open one after another, although the epoxy coating still leaked at the stage boundaries. We then discuss further work in perfecting the switching of Kresling states via a control loop and calibration curve, as well as securing the design to prevent leaks. Lastly, we explore future applications of this concept in heat transfer, soft robotics, fluidic circuits, and stronger origami robots.
 \end{abstract}
 \vspace{1em}
 \end{@twocolumnfalse}
@@ -56,27 +56,111 @@
 Data centers have become increasingly critical for AI infrastructure, but they have faced significant environmental concerns, land limitations, and energy strain on power grids. To address these issues, companies including Google, SpaceX, and Meta have proposed sending data centers into Earth orbit, with Google recently launching its Project Suncatcher prototype to orbit for testing AI hardware reliability~\cite{nash2026}. However, moving to space means cooling becomes significantly more difficult. Without air in space's vacuum, heat cannot be removed by convection; it can only be radiated away, and radiated power scales proportionally with radiator area. Hence, a space data center needs substantially large radiators that still fit inside a launch vehicle, introducing the deployment problem that we aim to resolve.
 
 \subsection{Origami for deployable radiators}
-Origami has often been used in space structures for its ability to pack large areas into small volumes with minimal drive machinery~\cite{yue2023}. Specifically, folded sheet structures have advantages in being lightweight, in that their weight grows with length squared rather than length cubed, given that the origami structure is built from thin sheets~\cite{sung2024}. The difficulty inherent for a radiator is that it carries fluid, and fluid lines in a radiator would face significant strain every time they cross fold lines. Grinham et al.\ built origami panels with fluid channels for radiant cooling of buildings, but at about 100\,W, far below what a data center needs~\cite{grinham2020}.
+Origami has often been used in space structures for its ability to pack large areas into small volumes with minimal drive machinery~\cite{yue2023}. Specifically, folded sheet structures have advantages in being lightweight, in that their weight grows with length squared rather than length cubed, given that the origami structure is built from thin sheets~\cite{sung2024}. The difficulty inherent for a radiator is that it carries fluid, and fluid lines in an origami radiator structure would face irregular strains every time they bend across fold lines. We explore fluid-driven Kresling tubes that resolve both deployment and fluid line bending problems, utilizing the radiator fluid to actuate the deployment and allowing the radiator structure itself to carry fluid without additional fluid lines.
 
 \subsection{Fluid-driven Kresling tubes}
-The Kresling pattern comes from the way thin cylinders buckle under twist~\cite{kresling2008}. Folded from a flat sheet whose two edges are joined, it forms a tube of triangular panels that shortens and twists along its axis. Kresling cells belong to a family of bellows-type origami that are not rigid-foldable: their panels bend slightly as they move, which lets them stretch, shrink, and twist, and lets their stiffness be tuned through geometry~\cite{sung2024}. Depending on geometry, a Kresling cell can also be bistable, snapping between a folded and a deployed state~\cite{rao2026,bhovad2019}. In class we designed Kresling units this way in Labs~6 and~7, choosing a deployed and a folded height and letting the crease lengths follow from them~\cite{lang2018,cee345labs}. Snap-through like this gives origami a binary, switch-like response~\cite{sung2024}.
+The Kresling pattern is derived from the way thin cylinders buckle under twist~\cite{kresling2008}. Folded from a flat sheet whose two edges are joined, the pattern forms a tube of triangular panels that compresses and twists along its axis. These panels also bend slightly as they move, which means they are not rigid-foldable, allowing stretching, shrinking, and twisting to have their stiffness tuned through geometry~\cite{sung2024}. Such geometry configurations let Kresling cells be bistable, meaning they snap between a folded and a deployed state~\cite{rao2026,bhovad2019}. In class for Labs~6 and~7, we designed Kresling units this way, choosing a deployed height and a folded height along with corresponding crease lengths, which we employ again for our radiator structure in this report~\cite{lang2018,cee345labs}. 
 
-Origami robots are commonly actuated thermally, magnetically, or with fluid~\cite{sung2024}. Shape memory actuators are usually slow, often below 3\,Hz. Magnetic actuation needs no contact and suits small devices that cannot carry their own power. It has been used to drive Kresling robots without tethers~\cite{novelino2020}, and recent work drove a four-cell Kresling stack through all 16 of its stable states with a single magnet by giving each cell a different energy barrier~\cite{rao2026}. Fluid can instead be pumped through the folded structure, which gives faster and more controllable actuation~\cite{sung2024}. Earlier fluidic origami used separate pouches, channels, or an outer skin to hold the fluid~\cite{sung2024,li2015,li2017}, and Kresling actuators have also been driven pneumatically~\cite{bhovad2019,mensah2024}.
+Origami robots are commonly actuated thermally, magnetically, or via fluid~\cite{sung2024}. However, thermally actuated shape memory alloys are generally slow, often below 3\,Hz, and magnetic actuation requires no contact and are mainly suitable for smaller devices that cannot carry their own power. These methods proved useful for Kresling robots without tethers~\cite{novelino2020} and for a four-cell Kresling stack to store information directly into its folded geometry~\cite{rao2026}, but they would not suffice to actuate substantially large radiators that need to be deployed in orbit where temperature and magnetic field cannot be easily manipulated at large. Instead, we use fluid to pump through the folded structure, allowing faster and more controllable actuation~\cite{sung2024}, in addition to the twofold benefit aforementioned of using fluid for both radiation and actuation.
 
-Our approach is to make the folded Kresling sheet itself the sealed wall. The tube is closed at both ends, so the fluid pumped into it pushes directly on the panels and deploys the structure. For a radiator, this means the fluid that deploys the panels could also be the coolant that carries heat to them, so one pump would do both jobs. The catch is that the sheet now has to be both foldable and leak-free. In this report we focus on showing that the idea works, and we treat sealing as a practical problem to solve along the way.
+Earlier fluidic origami allowed fluid to flow, but did not actuate the structure~\cite{grinham2020}, used separate pouches, channels, and an outer skin to hold the fluid~\cite{sung2024,li2015,li2017}, and used pneumatic drivers to activate Kreslings~\cite{bhovad2019,mensah2024}. However, these approaches are either unable to capture both goals of radiation and actuation, or introduce excess materials and drivers taking away from the lightweight advantage of folded sheet structures, making them inefficient for radiator deployment. 
+
+Our approach is to make the folded Kresling sheet itself a sealed tube that holds fluid. The tube is closed at both ends to allow the pumped fluid to push directly on the panels and deploy the structure. As a radiator, the fluid that deploys the panels would also be the coolant that carries heat to them, achieving the twofold benefit of radiation and actuation. The caveat that arises is that the Kresling tube must be both foldable and leak-free, which introduces sealing as the central design problem.
 
 \subsection{Goals}
 \begin{enumerate}
-  \item Fabricate an acetate Kresling tower that extends, contracts, and twists freely.
-  \item Seal the tower with epoxy well enough that leaks do not prevent actuation.
-  \item Characterize a PWM-controlled pump so each PWM setting maps to a known pump speed.
-  \item Show that the sealed tower actuates under pump control, repeatably.
+  \item Fabricate a 4-cell Kresling tube that extends, contracts, and twists freely.
+  \item Find an epoxy sealing method that makes the tower leak-free without stiffening its folds.
+  \item Characterize a PWM-controlled pump so that each PWM setting maps to a known pump speed.
+  \item Show that the sealed Kresling tube actuates under pump control and can shape into desired deployed states.
 \end{enumerate}
-We set this success criterion before testing: \emph{the acetate Kresling visibly actuates under pump control, survives repeated cycles, and has no leak that prevents the demonstration.}
+\paragraph{Change from the proposal.} Our initial proposal (October 27) planned to explore general origami sheets including the Miura-ori as our radiator. Through prototyping, we switched to Kresling cells, as sheet tubes caused buckling at the pipe openings on the side, which prevented a leak-free design.
 
-\paragraph{Change from the proposal.} Our proposal (October 27) planned a Miura-ori radiator. We switched to Kresling cells because \fillin{confirm the team's reasons; suggested: a Kresling tube already encloses a volume, so it only needs one seam and two ends sealed, while a Miura sheet would need sealed channels across its folds}. We also narrowed the scope to actuation; heat transfer testing and the digital twin from the proposal are now future work.
+\section{Geometry and Calculations}
+\subsection{Pattern and geometry}
+We used a standard kresling array pattern with six sides and 4 total units with alternating chirality, A,B,A,B. Alternating chirality was chosen so the top face doesn't continuously twist and bend the tubing connected to it as the structure is deployed. Each panel is a triangle with sides $a = 25.4$\,mm (the polygon edge), $b = 33.6$\,mm, and $c = 48.1$\,mm. This is shown in figure \ref{fig:pattern} and highlighted in table \ref{tab:geometry}.
+\subsection{Geometry Calculations}
+To determine the exact crease parameters for the MERLIN simulations and design, we used the equations from the kresling slides, i.e.
+$$\psi_1 = 2\tan^{-1} x_1, \quad \psi_0 = 2\tan^{-1} x_2$$
 
-\section{Design}
+$$\alpha = \cos^{-1}\left(\frac{x_2\left(x_2 - \cot(\pi/n)\right)}{\sqrt{\left(x_2^2+1\right)\left[\left(H_0/b\right)^2\left(x_2^2+1\right) + x_2^2\csc^2(\pi/n)\right]}}\right)$$
+
+$$a = b\sqrt{\left(\frac{H_0}{b}\right)^2 + \frac{x_2^2\csc^2(\pi/n)}{x_2^2+1}}$$
+
+$$c = \frac{b\sqrt{\left(H_0/b\right)^2\left(x_2^2+1\right)^2 + x_2^3\cot(\pi/n)\left(x_2\cot(\pi/n)+2\right) + x_2^2}}{x_2^2+1}$$
+To simplify the equation for $c$. We square and factor the numerator:
+$$c^2 = H_0^2 + \frac{b^2\left[x_2^4\cot^2(\pi/n) + 2x_2^3\cot(\pi/n) + x_2^2\right]}{(x_2^2+1)^2}$$
+$$c^2 = H_0^2 + \frac{b^2x_2^2\left(x_2\cot(\pi/n)+1\right)^2}{(x_2^2+1)^2}$$
+Next we subtract to remove $H_0$.
+$$a^2 - c^2 = \frac{b^2x_2^2\left[\csc^2(\pi/n)(x_2^2+1) - \left(x_2\cot(\pi/n)+1\right)^2\right]}{(x_2^2+1)^2}$$
+Substituting $\csc^2(\pi/n) = 1+\cot^2(\pi/n)$, the bracket becomes $x_2^2 - 2x_2\cot(\pi/n) + \cot^2(\pi/n) =$$
+$$ \left(x_2-\cot(\pi/n)\right)^2$:
+$$a^2 - c^2 = \frac{b^2x_2^2\left(x_2-\cot(\pi/n)\right)^2}{(x_2^2+1)^2}$$
+The right side is never negative, so $c \le a$. Taking the square root:
+$$\frac{x_2\left(x_2-\cot(\pi/n)\right)}{x_2^2+1} = \pm\frac{\sqrt{a^2-c^2}}{b}$$
+$$= \pm\frac{\sqrt{33.6^2-31.8^2}}{25.4} = \pm\frac{10.85}{25.4} = \pm 0.4272$$
+With the negative sign:
+$$\left(1+0.4272\right)x_2^2 - \cot(\pi/n)\,x_2 + 0.4272 = 0$$
+$$x_2 = \frac{1.7321 \pm \sqrt{1.7321^2 - 4(1.4272)(0.4272)}}{2(1.4272)}$$
+$$ = \frac{1.7321 \pm 0.7493}{2.8543} \approx 0.8693 \text{ or } 0.3443$$
+Both roots give the same $a$ and $c$, so they are the two stable states of the same crease pattern.
+
+Next the heights from the equation for $a$. can be calculated.
+$$H_0^2 = a^2 - b^2\csc^2(\pi/n)\frac{x_2^2}{x_2^2+1}$$ 
+$$= 1128.96 - (2580.64)(0.4304) \approx 18.14, \quad H_0 \approx 4.26 \text{ mm}$$
+$$H^2 = 1128.96 - (2580.64)(0.1060) \approx 855.47, \quad H \approx 29.25 \text{ mm}$$
+The smaller height is the folded state, so $x_2 \approx 0.8693$.
+Finally, the twist angles can be calculated.
+$$\psi_0 = 2\tan^{-1}(0.8693) \approx 82.00^\circ,$$ 
+$$\psi_1 = 2\tan^{-1}(0.3443) \approx 38.00^\circ$$
+$$\psi_0 - \psi_1 \approx 44.0^\circ$$
+These can then be checked against the original constraints for the twist angle.
+$$\psi_0 + \frac{2\pi}{n} \approx 82.00^\circ + 60^\circ = 142.0^\circ \le 180^\circ \quad $$
+$$\left(\frac{H}{b}\right)^2 - \left(\frac{H_0}{b}\right)^2 = \frac{855.47 - 18.14}{645.16} \approx 1.298 \le \cot^2(30^\circ) = 3$$
+
+\begin{table}[t]
+  \centering
+  \caption{Kresling tower geometry. Values marked * come from kresling relation with rigid panels.}
+  \label{tab:geometry}
+  \small
+  \begin{tabular}{@{}ll@{}}
+    \toprule
+    Parameter & Value \\
+    \midrule
+    Stages & 4, alternating handedness (ABAB) \\
+    Polygon sides, $n$ & 6 \\
+    Panel sides $a$, $b$, $c$ & 25.4, 33.6, 48.1\,mm \\
+    Stage height in the flat sheet & 31.8\,mm \\
+    Deployed stage height* & 29.3\,mm \\
+    Folded stage height* & 4.26\,mm \\
+    Twist between states* & $44.0^\circ$ per stage \\
+    Deployed tower height* & $\approx 117$\,mm \\
+    Flat sheet size & $\approx 167 \times 153$\,mm \\
+    Acetate thickness & 0.8\,mm \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=4.99in]{F-1_kresling_pattern.png}
+  \caption{Cut pattern for the four-stage tower, drawn from our cut file. Stages are labeled by handedness (A, B). Green lines are cut; red lines are scored mountain folds (polygon edges and short diagonals); dashed blue lines are scored valley folds (long diagonals). The glue tab is on the right, the end tabs are along the top and bottom, and the two hexagonal end caps are cut separately.}
+  \label{fig:pattern}
+\end{figure*}
+\subsection{MERLIN Simulations}
+This kresling geometry was then modeled in MERLIN~\cite{liu2017}, a research software used for high quality origami simulations using the bar and hinge model. The kresling tower is compressed and the load factor is observed as each kresling unit collapses as seen in figure \ref{fig:MERLIN}. The load factor is then plotted against the total compression of the origami structure. It shows that each unit cell has a distinct activation energy. This principle is used to individually actuate each cell with just one parameter, pressure.
+\begin{figure}
+    \centering
+    \includegraphics[width=0.75\linewidth]{figures/kresslingArrayInMerlin.png}
+    \caption{Image of The kresling array in MERLIN as it is being compressed and the unit cells fold.}
+    \label{fig:MERLIN}
+\end{figure}
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{figures/energyBarrier.eps}
+    \caption{Result from the MERLIN simulation of the load factor against displacement as it is compressed. Observe 4 distinct four barriers corresponding to the sequential bistability of each unit kresling.}
+    \label{fig:Bistability}
+\end{figure}
 
 \subsection{Mathematical formulation}
 This section derives the relationship between the variables of the system state, such as the pressure, the flow rate, and the state of each Kresling stage. Starting from conservation of energy, the energy must be conserved from the inlet (1) to the outlet (2) of the Kresling structure:
@@ -96,125 +180,102 @@ The pump takes fluid from the tower outlet, at pressure $P_2$, and returns it to
 \end{equation}
 The loss term can be written as a sum of the losses through each Kresling stage in the structure. The loss through each stage depends on whether it is deployed or folded:
 \begin{equation}
-  \Delta P_\text{loss} = \sum_{i=1}^{N}\left[f(s_i)\,\frac{L_i}{D_i} + K(s_i)\right]\frac{1}{2}\rho v_i^2,
-  \qquad
-  s_i = \begin{cases} 1 & \text{deployed}\\ 0 & \text{folded} \end{cases}
+  \Delta P_\text{loss} = \sum_{i=1}^{N}\left[f(v_i,s_i)\,\frac{L_i}{D_i} + K(v_i,s_i)\right]\frac{1}{2}\rho v_i^2,
   \label{eq:loss}
+\end{equation}
+\begin{equation}
+    \text{where} \quad s_i = \begin{cases} 1 & \text{deployed}\\ 0 & \text{folded} \end{cases}
 \end{equation}
 where, for stage $i$, $L_i$ is its length, $D_i$ its hydraulic diameter, $v_i$ the mean flow speed through it, $f$ the friction factor, and $K$ the minor-loss coefficient.
 
-Equation~\eqref{eq:loss} also says how the pressure changes along the tower, which is what decides when each stage opens. A stage deploys once the pressure inside it, relative to its surroundings, passes its snap-through pressure $P_\text{up}$ (Section~2.3). Each stage takes away part of the pressure as the fluid passes through it, so the stage at the inlet sees the highest pressure and the stage at the outlet the lowest. In a flow-through tower the stages should therefore open one after another rather than all at once. Eq.~\eqref{eq:bernoulli} also assumes the same flow leaves the tower as enters it. A leak breaks that assumption: part of the flow escapes through the wall, so the pressure inside the tower is lower than the pump alone would set, and a leaking stage may not reach $P_\text{up}$.
-
-\subsection{Pattern and geometry}
-Our pattern is a tower of four hexagonal ($n = 6$) Kresling stages on one flat sheet, with a glue tab along one side, tabs along both ends, and two separate hexagonal end caps (Fig.~\ref{fig:pattern}). Adjacent stages have opposite handedness, in the order A, B, A, B. Each panel is a triangle with sides $a = 25.4$\,mm (the polygon edge), $b = 33.6$\,mm, and $c = 48.1$\,mm. In the flat sheet each stage is 31.8\,mm tall, and its top vertices are offset 10.7\,mm sideways from its bottom vertices.
-
+Equation~\eqref{eq:loss} also says how the pressure changes along the tube, which is what decides when each stage opens. As the fluid flows through the kresling, it exerts a force in the direction of the flow. This force is proportional to the pressure drop through kresling found in equation ~\eqref{eq:loss}. Once this force is greater than the actuation force of the kresling, the unit will deploy. With this finding, we can thus control the state of the kresling structure with the pressure of the working fluid. This pressure is directly related to the work exerted by the pump. Therefore, the pump can serve two purposes, to circulate the working fluid through a thermal regulation system, and to deploy the radiator panels. To find the exact pressures when the kresling deploy the functions $f(v_i,s_i)$ and $L(v_i,s_i)$ must be determined. These are found using numerical simulations in OpenFoam.
+\subsection{Fluid Simulations}
+The geometry above was then modeled using Gmsh, an open source scripted meshing software, and then used with OpenFoam, an open source CFD and FEM solver. The simulation models the pressure and flow rate throughout the kresling as room temperature water enters one end of the kresling array and leaves the other. The water enters the kreslings at 0.5 m/s. This value was chosen as it is approximately half of the maximum of the pumps operating speed. The results of the simulation show that the folded kresling has a pressure drop of proximately 78 Pa, while the deployed structure has a pressure drop of 164 Pa. Due to the higher pressure drop of the deployed state, a greater force is exerted on deploying This acts as a positive feedback to keep the kresling structure deployed, and thus artificially increasing the activation energy of the kresling. Another simulation was performed at an inlet velocity of 1 m/s to analyze the turbulence within the kresling structure as shown in figure \ref{fig:bigSim}. The streamlines show the Lagrangian motion of material points entering from inlet. The structure shows that near the walls of the origami, there are extremely large turbulent eddies which significantly increase the flow resistance, and thus increasing the pressure in the system. While increasing the flow resistance, these eddies have many benefits. First, due to the increase in pressure the rigidity of the kresling is enhanced. Furthermore, the eddys increase mixing near the boundary layer of the fluid in the kresling structure. This would enhance the heat transfer rate between the fluid and the outer walls of the kresling structure and thus improve the thermal characteristics of the kresling structure as a radiator.
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{figures/origamiSims.png}
+    \caption{CFD simulations of the deployed (left) and folded (right) kresling structures. The Pressure drop across the deployed and folded structures are 164 Pa and 78 Pa, respectively.}
+    \label{fig:placeholder}
+\end{figure}
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=4.99in]{F-1_kresling_pattern.png}
-  \caption{Cut pattern for the four-stage tower, drawn from our cut file. Stages are labeled by handedness (A, B). Green lines are cut; red lines are scored mountain folds (polygon edges and short diagonals); dashed blue lines are scored valley folds (long diagonals). The glue tab is on the right, the end tabs are along the top and bottom, and the two hexagonal end caps are cut separately.}
-  \label{fig:pattern}
-\end{figure*}
-
-If the panels stay rigid, a bottom vertex of a stage connects to two neighboring top vertices through the diagonals $b$ and $c$, so
-\begin{equation}
-\begin{aligned}
-  b^2 &= h^2 + 2R^2\,(1 - \cos\theta),\\
-  c^2 &= h^2 + 2R^2\left[1 - \cos\!\left(\theta + 2\pi/n\right)\right],
-\end{aligned}
-\label{eq:kresling}
-\end{equation}
-where $R$ is the polygon radius (equal to $a$ for a hexagon), $h$ is the stage height, and $\theta$ is the twist between the top and bottom polygons. Subtracting the two gives
-\begin{equation}
-  \sin\!\left(\theta + \frac{\pi}{n}\right) = \frac{c^2 - b^2}{4R^2\sin(\pi/n)},
-\end{equation}
-which has two solutions: $\theta = 37.3^\circ$ with $h = 29.4$\,mm (deployed) and $\theta = 82.7^\circ$ with $h \approx 0$. These are the only two heights where ideal, zero-thickness panels fit without stretching. The second solution is a geometric one that our tower does not reach: the built tower has a most folded state of about 60\,mm, set by how we applied the epoxy (Section~\ref{sec:sealing}). In between, the panels have to strain, and that strain is the energy barrier that can make a stage bistable. Each stage twists $45.4^\circ$ between the two states. Because adjacent stages have opposite handedness, their twists cancel when all four fold together, so the end caps do not rotate relative to each other and the tubing at the ends is not twisted (Table~\ref{tab:geometry}).
-
-\paragraph{Checks from the course.} The pattern passes the conditions we used in class. It is cut from a flat sheet, so every interior vertex is developable: each one is surrounded by six panel corners (two each of $30.0^\circ$, $41.4^\circ$, and $108.6^\circ$) that sum to $360^\circ$, and the discrete Gaussian curvature $2\pi - \sum\gamma_i$ is zero. At each interior vertex the polygon edges and short diagonals give four mountain folds and the long diagonals give two valley folds, so Maekawa's theorem, $M - V = 2$, holds. The alternating sum of the six angles is zero, so Kawasaki's theorem holds as well. We checked all 15 interior vertices of the cut pattern, including those where an A stage meets a B stage, and every one passes all three checks. Lang's design rules from the Kresling labs require the two twist angles to satisfy $\theta_0 + \theta_1 = \pi - 2\pi/n$, which our values meet ($82.7^\circ + 37.3^\circ = 120^\circ$), and require $|(H/a)^2 - (H_0/a)^2| \le \cot^2(\pi/n)$ for a two-state design. With $H = 29.4$\,mm and $H_0 = 0$ the left side is 1.34, below the limit of 3~\cite{lang2018,cee345labs}. Finally, the tower is \emph{not} rigid-foldable: rigid panels fit only at the two heights above, so moving between them forces the panels to deform. This is exactly the non-rigid behavior that makes a Kresling stage bistable. Stacking stages of alternating handedness so their twists cancel is the same idea tested in the Kresling question on the 2025 midterm.
-
-\begin{table}[t]
-  \centering
-  \caption{Kresling tower geometry. Values marked * come from Eq.~\eqref{eq:kresling} with rigid panels.}
-  \label{tab:geometry}
-  \small
-  \begin{tabular}{@{}ll@{}}
-    \toprule
-    Parameter & Value \\
-    \midrule
-    Stages & 4, alternating handedness (ABAB) \\
-    Polygon sides, $n$ & 6 \\
-    Panel sides $a$, $b$, $c$ & 25.4, 33.6, 48.1\,mm \\
-    Stage height in the flat sheet & 31.8\,mm \\
-    Deployed stage height* & 29.4\,mm \\
-    Most folded tower height (built) & $\approx 60$\,mm \\
-    Twist between states* & $45.4^\circ$ per stage \\
-    Deployed tower height* & $\approx 117$\,mm \\
-    Flat sheet size & $\approx 167 \times 153$\,mm \\
-    Acetate thickness & \fillin{ }\,mm \\
-    \bottomrule
-  \end{tabular}
-\end{table}
-
-\subsection{Bistability and the snap-through pressure}
-Equation~\eqref{eq:loss} gives the pressure available along the tower; we also need the pressure each stage requires. If a stage moves slowly, the work done by the fluid as the stage volume $V$ grows goes into the strain energy $U$ stored in its creases and panels, $P\,dV = dU$. Writing both in terms of the stage height $h$ gives the pressure needed to hold a given height:
-\begin{equation}
-  P(h) = \frac{dU/dh}{dV/dh}.
-  \label{eq:pressure}
-\end{equation}
-For a bistable stage, $U(h)$ has two minima, so $P(h)$ rises to a peak and then falls. Once the pressure passes that peak, the stage snaps open, so the deployed height is not simply proportional to pump setting.
-
-To see what Eq.~\eqref{eq:pressure} predicts for our tower, we built a simplified bar model of one stage, in the spirit of the bar-and-hinge models from class~\cite{filipov2017,liu2017}. The top hexagon rises by $h$ and twists by $\theta$ over a fixed bottom hexagon. The panel diagonals $b$ and $c$ act as bars with axial stiffness $EA$ and the polygon edges stay rigid. For each height we choose the twist that minimizes the stretching energy, which is the path the panels take between the two states. Fold stiffness is left out for now, so the barrier comes only from panel stretching. The stage volume comes from the prismatoid formula $V = \tfrac{h}{6}(A_\text{top} + A_\text{bot} + 4A_\text{mid})$, which is exact here because every vertex lies in one of the two end planes.
-
-Figure~\ref{fig:energy}a shows the result. The energy is zero at $h = 0$ and $h = 29.4$\,mm, matching the rigid solutions of Eq.~\eqref{eq:kresling}, with a barrier at $h \approx 21$\,mm. The pressure from Eq.~\eqref{eq:pressure} (Fig.~\ref{fig:energy}b) peaks at $h \approx 16$\,mm, at a value we call $P_\text{up}$, and turns negative past the barrier. So once the fluid pressure exceeds $P_\text{up}$, a stage should open the rest of the way on its own and stay deployed. The model's folded state at $h = 0$ is an idealization; in the real tower the epoxy coating sets the most folded shape, so each stage starts at about 15\,mm rather than zero. The magnitude of $P_\text{up}$ depends on $EA$ and the fold stiffness of the coated acetate, which we have not measured, so the figure shows its shape only.
-
-\begin{figure*}[t]
-  \centering
-  \includegraphics[width=6.8in]{F-3_kresling_energy.png}
-  \caption{Simplified bar model of one stage of our tower (stretching only, fold stiffness neglected). (a) Stretching energy per unit $EA$, minimized over twist at each height: two zero-energy states at the folded and deployed heights, separated by a barrier. (b) Pressure needed to hold each height from Eq.~\eqref{eq:pressure}, normalized by its peak $P_\text{up}$. Model: \texttt{fabrication/kresling\_energy.py}.}
-  \label{fig:energy}
+  \includegraphics[width=7in]{figures/kreslingBig.png}
+  \caption{Cross section of OpenFoam simulation of water flowing through the deployed kresling structure at 1 m/s at the inlet. The streamlines show the motion of the fluid. Note the vorticities forming near the folds of the kresling.}
+  \label{fig:bigSim}
 \end{figure*}
 
 \section{Materials and methods}
-
-\subsection{Fabrication}
-This first tower is a proof of concept. Using the Silhouette Cameo 4 cutter from the course labs, we cut the outline of the pattern from acetate sheet and scored the fold lines \fillin{blade and force settings}. We then folded the sheet by hand along the scored lines, closed it into a tower with the glue tab, and attached the hexagonal end caps with the end tabs \fillin{how it folded and moved by hand before sealing}. Ideally the pattern would be laser-cut for cleaner, more repeatable creases, and we plan to do that next.
-
-\subsection{Sealing}
-\label{sec:sealing}
-The tower can leak in four places: the closing seam along the glue tab, each end cap, the tubing fittings, and the scored creases themselves, where scoring thins the sheet. We sealed the finished tower with a coat of epoxy over its outer surface \fillin{epoxy product and cure time}. The way we applied the coating also sets the tower's most folded state: once cured, the tower is about 60\,mm long between the end caps with none of its stages opened, so it does not fold flat. Finding a better way to seal the tower was not the focus of this work; Section~\ref{sec:leaks} discusses the options we would compare next.
-
+To test the capabilities of the fluid controlled kresling structure, we manufactured prototypes of a water-carrying kresling tube and then using it in a closed loop pump controlled fluidics system.
+\subsection{Kresling Fabrication}
+We used a standard kresling array pattern with six sides and 4 total units with alternating chirality, A,B,A,B. Alternating chirality was chosen so the top face doesn't continuously twist and bend the tubing connected to it as the structure is deployed. Each panel is a triangle with sides $a = 25.4$\,mm (the polygon edge), $b = 33.6$\,mm, and $c = 48.1$\,mm. The kresling array was cut using a silhouette cutter on a sheet of commercially purchased cellulose acetate. The kresling array has tabs on one side which are glued using Gorilla Super Glue Gel, to the opposite side to create the closed structure. Caps that connect the kresling structure to a 3/8 in tubing were then designed in SOLIDWORKS. These models were then printed using PLA on the Ultimaker S3 printer at the Princeton Keller Center Makerspace. They were printed with 20\% Infill and a 0.2 mm layer height. This was chosen as it is a standard balance between strength and manufacturing time. These caps are shown in figure \ref{fig:caps}.
+\subsection{Bistability and the snap-through pressure}
+The bistability of the kreslings is shown in figure \ref{fig:Bistability}. Furthermore, it was shown in the calculations and results in table \ref{tab:geometry} for the two stable heights, proving the bistability. To investigate how the water pressure affects the bistability of the kresling, we manufactured waterproof kreslings to then implement in a closed loop water pump system with variable pressure.
+\begin{figure}
+    \centering
+    \includegraphics[width=1.0\linewidth]{figures/caps.png}
+    \caption{3D printed caps to attach to adapt the tubing to the kresling structure.}
+    \label{fig:caps}
+\end{figure}
+These Caps are then superglued to the sides of the kresling and the final test samples are shown in figure \ref{fig:samples}.
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{figures/madeTubes.jpg}
+    \caption{Manufactured samples of kreslings with tube adapters. The sample on the left was made with cellulose acetate while the sample on the right is made with PET. The difference in extension comes from the high stiffness of the PET sample preventing complete compression or extension.}
+    \label{fig:samples}
+\end{figure}
+\subsection{Sealing methods}
+After initial testing it was shown that superglue was not sufficient for making the kresling structure water tight. The creases and edges were sealed using various materials. First, extra superglue was used, however, the adhesive was often too strong and would bind nearby faces preventing complete unfolding. Next, silicone sealant was used. this offered the best water resistance; however, the silicone significantly interfered with the kinematics of the kresling and prevented it from completely folding. In addition a silicone with a shore hardness of 20A was tested. The silicone failed to adhere to the creases and pealed off the results of the various sealants are summarized in table \ref{tab:sealants}.
+% in preamble: \usepackage{tabularx}
+\begin{table}[h]
+\centering
+\caption{Pros and cons of the tested sealing materials.}
+\label{tab:sealants}
+\small
+\begin{tabularx}{\columnwidth}{>{\raggedright\arraybackslash}p{1.6cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\hline
+\textbf{Material} & \textbf{Pros} & \textbf{Cons} \\
+\hline
+Superglue (extra) & quickest drying time & Adhesive too strong,  would bind nearby faces.\\
+\hline
+Silicone sealant & Offered the best water resistance & Significantly interfered with the kinematics of the Kresling and prevented it from completely folding \\
+\hline
+Silicone (Shore 20A) & -- & Failed to adhere to the creases and peeled off \\
+\hline
+Epoxy & Cures slower than superglue, making it easier to prevent it from binding to other faces. & Slowest curing time. \\
+\hline
+\end{tabularx}
+\end{table}
 \subsection{Pump and control system}
-The pump is an Alphacool VPP Apex (12\,V, 4-pin PWM with tach output)~\cite{alphacool}, powered by a 12\,V wall adapter whose negative terminal is tied to the Arduino ground. An Arduino Mega 2560 drives the PWM input at 25\,kHz and counts tach pulses (two per revolution). The datasheet does not give the signal pinout, so we identified the PWM and tach wires with a multimeter and put a 1\,k$\Omega$ resistor in series with each, so that swapping them by mistake cannot damage the Arduino. A 10\,k$\Omega$ pull-up gives the open-collector tach output a clean signal (Fig.~\ref{fig:schematic}). A 10\,k NTC temperature sensor on the pump is read on A0 through a 10\,k$\Omega$ divider, so each logged row also records the fluid temperature at the pump. We log it only to observe how the fluid warms during a test; nothing is controlled from it yet.
-
-The working fluid is CryoFuel \fillin{confirm product name}, a premixed coolant made for computer liquid-cooling loops. For early tests we use water with food coloring so that flow into the tower and any leaks are easy to see. Fluid runs from a reservoir through the pump to the tower and back (Fig.~\ref{fig:hydraulic}). The tower is plumbed flow-through: fluid enters through a barbed fitting in one 3D-printed end cap and leaves through the other, then returns to the pump's reservoir. During tests the tower sat in an open tub that caught any leaking fluid. The pump is lubricated by the fluid and should not run dry, so the loop is filled and bled first.
-
+We used a commercially purchased pump, (Alphacool VPP Apex 12\,V, 4-pin PWM with tach output~\cite{alphacool}), as the pump to regulate the system. This pump was specifically chosen as it is controlled via a PWM signal, allowing us to digitally control the RPM and pressure of the pump as our independent variable. The pump is powered by a 12V wall adapter. The circuit was built on a standard breadboard for rapid prototyping. The negative terminal was connected to an arduino as a common ground. An Arduino Mega 2560 controls the PWM of the pump and read the value of the tachometer at 25KHz. Resistors were added to the inputs and outputs of the PWM line and tachometer to prevent overcurrent and damage. A 10\,k$\Omega$ pull-up was added to the tach output to create a clean signal for the Arduino to read. In addition, the Arduino reads A 10\,k NTC temperature sensor on the pump outlet. This temperature sensor is used to provide feedback to the system and can be used to determine when the kreslings need to be deployed to increase the radiation. While we can measure the temperature it was not used for this experiment as the purpose was to investigate how kreslings deploy with varied pressure. A schematic of the electrical system is shown in figure \ref{fig:schematic}.
 \begin{figure}[t]
   \centering
   \includegraphics[width=\columnwidth]{E-1_pump_control_schematic.png}
   \caption{Pump control and sensing circuit. $R_1$ and $R_2$ protect the Arduino if the PWM and tach wires are swapped, $R_3$ pulls up the open-collector tach output, and $R_4$ with the NTC thermistor RT1 forms the temperature divider. The pump's motor and its 12\,V supply are not drawn; the supply's ground is tied to Arduino GND.}
   \label{fig:schematic}
 \end{figure}
-
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=3.19in]{H-1_hydraulic_circuit.png}
-  \caption{Fluid loop. The pump draws from the reservoir, drives fluid through the sealed tower, and the fluid returns to the reservoir.}
-  \label{fig:hydraulic}
+%
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{layout.png}
+    \caption{Picture of test layout with labels: 1) power supply, 2) breadboard, 3) Arduino, 4) pump, 5) pump reservoir, 6) temperature sensor 7) control valve, 8) pressure gauge, 9) kresling sample.}
+    \label{fig:Layout}
 \end{figure}
-
+The working fluid was a commercially purchased, premixed coolant made for computer liquid-cooled loops (EKWB EK-CryoFuel Premix PC Coolant, 1000mL, Clear). A water based dye was used to improve the visibility of the fluid within the kresling structure and to help find leaks. The reservoir above the pump holds the fluid, and is replenished if there are leaks. The pump increases the pressure of the fluid and it flows through a standard 3/8th in ID 1/2 in OD tubing. The tubing then goes to the cap of the kresling with barbed fittings. These barbed fittings were chosen to allow for the kresling structure to be easily added or removed from the control loop. The barbed fittings between the caps and the tubing were not a major source of leaks. 
+\subsection{Control and Data collection}
+To control the pump and to record the data from the tachometer, a python logger is used to connect to the Arduino over USB. Doing such we can set the duty of the PWM signal and record the pump speed once per second.
 \subsection{Test procedure}
-\paragraph{Pump characterization.} A Python logger sets the duty over USB and records duty and pump speed once per second. After letting the pump settle, we stepped the duty from 0 to 100\% in 10\% steps, holding each step for 5\,s, and dropped readings that were still changing. We ran two sweeps on December 3.
-
-\paragraph{Actuation.} We ran two kinds of tests with dyed water and filmed each one. In the first, we switched the pump between off and 100\% duty to see how quickly the tower deploys and collapses. In the second, we held the pump at a constant duty \fillin{duties used} to see whether the tower holds its shape. To estimate length, we used the end cap (50.8\,mm across its corners) as a scale bar in each video frame and measured the distance between the two caps. We had no pressure sensor, so we report the pump setting and the motion we saw rather than a pressure.
-
+First, we ran preliminary tests on the pump without the kresling to characterize the performance of the pump. We stepped the duty of the PWM signal from 0 to 100\% in increments of 10\%. Then to analyze the characteristics of the kresling we performed two experiments. First we provided a constant duty cycle to the pump to observe how the kresling changes with constant pump performance. Then we actuated the pump between off and 100\% to see how sudden pressure spikes affect the kresling deployment. To measure the state of the kresling, we continuously recorded the experiment and observed the stretch in the structure using ImageJ. Then, comparing the stretch to the length of the undeployed structure we can determine the length of the kresling after actuation.
 \section{Results}
 
 \subsection{Pump characterization}
-The two sweeps agreed within 7\,RPM at every step (Table~\ref{tab:pump}, Fig.~\ref{fig:pump}). The pump never fully stops under PWM control and idles near 2209\,RPM at 0\% duty. Speed rises in a straight line from 10\% to 70\% duty and levels off near 3985\,RPM from 80\% up, below the rated 4500\,RPM \fillin{possibly adapter voltage sag; not checked}. Within the linear range, the duty for a target speed is
-\begin{equation}
-  \text{duty}\,(\%) = \frac{\text{RPM} - 2265}{23.2}.
-\end{equation}
-We also found that the pump runs at full speed for about 2\,s whenever the Arduino resets, because nothing drives the PWM line during the reset.
-
+We wrote a python script to collect the pump rotational speed from the tachometer vs the duty cycle of the PWM signal. The data shows that the pump never reaches an RPM of zero. despite the duty cycle at 0\%, there is an idle RPM. this become a major limiting factor in our ability to study the kresling structure, as there may be an activation energy where the pressure required to deploy the structure is achieved at an RPM below idle. Furthermore, we see that the RPM plateaus. This may also limit our results as the activation energy may be higher than what we can achieve with the pump. The results are show in figure \ref{fig:pumpcar} also summarized in table \ref{tab:pump}.
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{figures/pumpGraph.png}
+    \caption{Pump characteristic curve relating pump rotational speed to the PWM signal. Note the non-zero y-intercept and the plateau.}
+    \label{fig:pumpcar}
+\end{figure}
+%
 \begin{table}[t]
   \centering
   \caption{Pump speed against PWM duty (water).}
@@ -231,137 +292,112 @@ We also found that the pump runs at full speed for about 2\,s whenever the Ardui
   \end{tabular}
   \\[2pt]{\footnotesize $d$ = duty in percent.}
 \end{table}
-
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\columnwidth]{T-1_pump_curve.png}
-  \caption{Pump speed against PWM duty, averaged over two sweeps on December 3. The two sweeps agree within 7\,RPM at every step.}
-  \label{fig:pump}
-\end{figure}
-
-\subsection{Deployment}
-The tower actuated under pump control in every test (Fig.~\ref{fig:stills}, Table~\ref{tab:length}). In its most folded state, with no stages opened, it was about 60\,mm between the end caps. Under flow it extended to about 100\,mm in our best run, reaching about 85\% of the 117\,mm rigid-panel estimate from Table~\ref{tab:geometry}. In a second run, where more fluid escaped through the wall, it reached about 80\,mm.
-
-\subsection{Order of deployment and shape}
-The stages did not open all at once or smoothly. Each stage stayed pleated and then opened quickly, which is the snap-through behavior predicted in Section~2.3. In several runs the two end stages opened first while the middle stages were still pleated, and the middle opened last (Fig.~\ref{fig:stills}b). Once fully deployed, the panels bulged outward instead of staying flat, giving the tower a rounded shape (Fig.~\ref{fig:stills}c). We compare these observations with the models in Section~5.1.
-
-\subsection{Repeated cycles}
-In the on-off tests, switching the pump to 100\% duty deployed the tower each time over \fillin{number} cycles. When the pump was switched off, \fillin{what happened: did it collapse on its own, partway, or stay deployed?}. At constant duty \fillin{duties used}, the tower \fillin{held its length / drifted}. Some fluid leaked from the stage boundaries and end caps during every run (Fig.~\ref{fig:stills}d), but it did not stop the tower from deploying.
-
+%
+\subsection{Deployment Results}
+By holding the pressure at a constant value, nearly all kreslings deployed except the third kresling. This was the case at both 0\% duty and 100\% duty. This shows that both limitations of our pumps were present. First, kresling cells 1, 2, and 4 were shown to have activation energies that are achieved at an RPM below the idle RPM, limiting our ability to control their state. Furthermore, kresling 3 did not actuate at the maximum RPM, demonstrating that it has an activation energy higher than the maximum force the pump can achieve. This result demonstrates that the kreslings need to be precisely manufactured such that their activation energies fall within range of the pump performance. Despite this, our second means of controlling the array through pressure spike proved to be more successful.
+%
+By quickly turning the pump to maximum speed and back to zero RPM, we were able to send rapid pressure spikes traveling through the fluidic circuit. Once this pressure spike reaches the kresling array, the weakest kresling would absorb the pressure spike and deploy. This demonstrates our capabilities of precisely controlling individual kresling units in the array with just the pressure alone. When the pressure was decreased the kresling structure stayed deployed due to the bistability of the structure. Sending another pressure spike would then actuate the single weakest kresling again. However, the precision can be further enhanced if the activation energies fell within the operating conditions of the pump.
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.72\textwidth]{F-4_actuation_stills.png}
-  \caption{Video stills of the sealed tower under pump flow with dyed water, scaled so the end caps are the same size in every panel. (a) Most folded state, set by the epoxy coating. (b) Partly deployed: the end stages have opened while the middle stages are still pleated. (c) Fully deployed; the panels bulge outward. (d) Fluid escaping at the stage boundaries during a run. Lengths are measured between the end caps using the cap as a scale bar and are accurate to about 10\%.}
+  \includegraphics[width=0.85\textwidth]{F-4_actuation_stills.png}
+  \caption{Video stills of kresling array actuating under various conditions a) folded with no fluid flow, b) partially deployed array with 1 kresling deployed at low pressure, c) nearly fully deployed array with 1 kresling folded at medium pressure, note the panels bending due to the pressure, d) nearly fully deployed array with 2 kresling folded at high pressure, note that despite the higher pressure, the last kresling did not deploy and the amount of leaks increased.}
   \label{fig:stills}
 \end{figure*}
-
-\begin{table}[t]
-  \centering
-  \caption{Tower length between the end caps, measured from video frames, compared with the rigid-panel estimate.}
-  \label{tab:length}
-  \small
-  \begin{tabular}{@{}lcc@{}}
-    \toprule
-    State & Measured (mm) & Rigid estimate (mm) \\
-    \midrule
-    Most folded & $\approx 60$ & -- \\
-    Partly deployed & $\approx 70$ & \\
-    Deployed, best run & $\approx 100$ & 117 \\
-    Deployed, second run & $\approx 80$ & 117 \\
-    \bottomrule
-  \end{tabular}
-\end{table}
-
+\subsection{Order of deployment and shape}
+Despite the ability to deploy single kreslings at a time, we lacked an ability to decide which exact kresling to deploy. it typically followed the pattern, 1, 4, and 2. where we start counting from the bottom. Despite the MERLIN simulation showing similar activation forces, the order of the deployment pattern shows that manufacturing defects significantly changed the activation force between unit cells. Furthermore, near higher pressures, the kreslings begin to significantly deform which may lead to structural damage.
+%
 \section{Discussion}
-Compared to our goals, the project successfully served as a proof of concept. The acetate Kresling tube folded and twisted as designed (goal 1). The epoxy also held enough pressure to deploy the tube (goal 2), although the leaks at the stage boundaries would make it difficult to calibrate a reliable pressure versus actuation curve. The pump sweeps gave a clean, repeatable map from PWM duty to pump speed before the tube was connected (goal 3), and the sealed tower actuated visibly and repeatedly under pump control (goal 4). This final result provides sufficient evidence that the folded sheet itself can serve as the wall of a fluid-driven actuator. Ultimately, though our Kresling tube leaked, the tower actuated in every trial and behaved consistently across multiple runs.
+\noindent Compared to our goals, the project successfully served as a proof of concept. The acetate Kresling tube folded and twisted as designed (goal 1). The epoxy also held enough pressure to deploy the tube (goal 2), although leaks at the corners of the stages made it difficult to relate pump pressure to actuation. The pump sweeps gave a clean, repeatable map from PWM duty to pump speed before the Kresling tube was connected (goal 3), and the sealed tube actuated visibly and repeatedly under pump control (goal 4). This final result provides sufficient evidence that the folded sheet itself can serve as the wall of a fluid-driven actuator. Ultimately, though our Kresling tube had leakage, it actuated in every trial and behaved consistently across multiple runs.
 
-Beyond our goals, the places where the tube did not match our predictions are also informative, since each one points to something our models in Section~2 do not include. These differences also motivate the two main areas of further work: switching the tube between Kresling states in a controlled way, and preventing leaks.
+In the rest of this section, we first compare our results with the rigid-panel calculations, the MERLIN simulation, and the CFD results. Then we describe the limitations of the current system and discuss the changes we plan to make in future iterations, which focus on switching between Kresling states and preventing leaks.
 
 \subsection{Comparison with the models}
-\paragraph{Deployed length.} In our best run, the tower reached about 100\,mm, roughly 85\% of the 117\,mm rigid-panel estimate. This gap is larger than our 10\% measurement uncertainty. According to the bar model, once a stage passes its energy barrier it should open completely to 29.4\,mm, so additional pressure alone should not change the deployed length. Instead, we believe the main cause is the panel bulging seen in Fig.~\ref{fig:stills}c. The rigid model assumes each panel stays a flat triangle, but under internal pressure the panels bow outward like membranes and the tube becomes more rounded. Since a curved panel pulls its corners slightly closer together than a flat one, each stage ends up shorter than its rigid height. The epoxy also stiffens the creases, which may prevent a coated stage from fully settling into its deployed shape. The second run, which leaked more and only reached about 80\,mm, is a different case: with less pressure inside the tube, some stages likely never passed $P_\text{up}$ and remained partly open.
+The best run reached about 100\,mm, or about 85\% of the 117\,mm rigid-panel estimate, which is larger than a 10\% measurement error. In the rigid-panel model, a stage that passes its energy barrier opens all the way to 29.3\,mm, so additional pressure should not change the deployed length. We attribute the main cause to the stiffness added by the epoxy coating. Since the epoxy holds the creases more firmly in place, it may keep each stage from opening to the model's fully deployed height. In the second run, which leaked more and only reached about 80\,mm, further wear and fractures on the epoxy led to less pressure built up inside the tube, so some stages likely never passed their barriers and only partially opened. We also attribute some of the shorter length to the bulging seen in Fig.~\ref{fig:stills}c. The rigid model treats each panel as a flat triangle, but under pressure the panels bow outward like membranes and the tube becomes rounder. Because a curved panel draws its corners slightly closer together than a flat one, each stage ends up shorter than its rigid height. 
 
-\paragraph{Most folded state.} The rigid-panel equation also has a solution near zero height, but this solution assumes panels with no thickness and creases that fold freely, and our tube was not designed to reach it. Instead, the way we applied the epoxy fixes the most folded state at about 60\,mm, or roughly 15\,mm per stage, so the tube operates between about 60 and 100\,mm, giving a stroke of about 40\,mm. For a radiator, which needs to pack as small as possible, a smaller folded state could be achieved by coating the tube while it is folded more tightly, or by using a sealing method that does not lock the creases in place (Table~\ref{tab:sealing}).
+The stages opened one at a time, which is consistent with the four distinct barriers in the MERLIN simulation (Fig.~\ref{fig:Bistability}). When the weakest stage snaps open, its volume should suddenly increases, resulting in a brief pressure drop and waiting time for the pressure to build again. However, the order in which the stages opened did not match either the CFD or MERLIN model. First, since pressure drops along the tube, Eq.~\eqref{eq:loss} suggests that the stage nearest the inlet should open first. The CFD results show that this effect is small, since the entire tube only loses about 78 to 164\,Pa, making every stage see the same pressure. Then, the MERLIN simulation predicts that the middle units switch first, followed by the ends. However, in our experiments, the end cells (1 and 4) opened first, followed by cell 2, while cell 3 never deployed. Since all four units have identical geometries, we attribute this reversal in deploying order to inconsistencies in the epoxy. The middle stages needed more epoxy to seal, which made their creases stiffer and raised their barriers above those of the end stages. This result suggests that the amount of coating on each stage can change the order in which the stages switch.
 
-\paragraph{Order of deployment.} The stages opened one at a time, which is consistent with bistable stages. When the weakest stage snaps open, its volume increases suddenly and the pressure briefly drops, so the next stage must wait for the pressure to build again. However, the order in which the stages opened did not match Eq.~\eqref{eq:loss}. Since pressure drops along the tube, we expected the stage nearest the inlet to open first, followed by the stages toward the outlet. Instead, both end stages opened first, and the middle stages opened last. Our best explanation is the way each stage is constrained. An end stage has one hexagon glued to a rigid end cap, while a middle stage shares both of its hexagons with neighboring stages, and these shared edges can distort as the stage moves. Since our single-stage energy model holds the bottom hexagon fixed, it better represents an end stage than a middle one. This suggests that the pressure at which a stage opens depends on its neighbors as well as its own geometry, which only a model of the full tower would capture.
+Additionally, neither model accounts for the bulging panels or the leaks. The rigid-panel calculation only follows the creases, so it does not reflect non-rigidity from the panels bulging, while Eq.~\eqref{eq:loss} assumes that all of the fluid leaves through the outlet. The leaks act like extra outlets running in parallel with the real one, which forces the pump to push more flow to reach the same pressure inside the tube.
 
-\paragraph{Panel bulging and leaks.} The bar model only tracks the creases, so it cannot show the panels bulging, and Eq.~\eqref{eq:loss} assumes all of the fluid leaves through the outlet. A full bar-and-hinge model with bars across each panel to capture bending~\cite{filipov2017,liu2017}, fit to our measured lengths, would capture the bulging and show how much stiffness the coating adds. The leaks also act as additional outlets in parallel with the real one, so the pump must supply more flow to reach the same pressure, and the pressure each stage sees changes as the leaks change.
+\subsection{Limitations of the current system}
+This project was a proof of concept, so the current system has several limitations. Although the Silhouette cutter scored the crease pattern precisely, we folded the tube and applied the epoxy by hand, so the folding and the amount of coating likely varied from stage to stage. The coolant leaked at the stage boundaries and near the end caps, where the creases fold the most. This reflects the challenge in sealing a folding wall, as a coating stiff enough to seal a crease tends to crack when the crease folds, while a coating flexible enough to fold may not seal at all. 
 
-\subsection{Switching between Kresling states}
+Our MERLIN simulation also compresses the tube, while our experiment deploys it. Therefore, the simulated order of the units is only an estimate of the barriers each unit has to overcome. Additionally, our length measurements come from video frames and are only accurate to about 10\%.
+
+Additionally, there is currently no feedback loop or control system to maintain a pressure level. This results in a difficulty creating a proper pressure-actuation calibration because the PWM sent may not be changing the pressure if there are leaks or inconsistencies in the system. Lastly, the pump idles near 2209\,RPM at 0\% duty, so PWM alone cannot lower the pressure enough to let the tube fold back. The pump also runs at full speed for about 2\,s whenever the Arduino resets. Since a pump can only push fluid, the weakest stage always opens first, which means the current system cannot choose which stage opens.
+
+\subsection{Future work on switching between Kresling states}
 \label{sec:control}
-Our pump curve maps PWM duty to pump speed, but the tube responds to pressure. To control which stages are open, we would first measure a calibration curve for each tube by slowly ramping the duty up and back down while logging the inlet pressure with a pressure sensor and the tube length with a distance sensor aimed at the far end cap. For bistable stages, we expect this curve to resemble a staircase with hysteresis: each stage opens at $P_\text{up}$ on the way up and closes at a lower pressure $P_\text{down}$ on the way down, meaning it takes a higher duty to open a stage than to keep it open.
+In future iterations, we plan to add a pressure sensor at the inlet and a time-of-flight distance sensor aimed at the far end cap, so that we can measure a calibration curve for each tube. To do this, we would slowly ramp the duty up and back down while logging the inlet pressure and the tube length. For bistable stages, we expect this curve to look like a staircase with hysteresis, where each stage opens at one pressure on the way up and closes at a lower pressure on the way down. We hope to observe that it takes a higher duty to open a stage than to keep it open.
 
-Using this curve, the Arduino could select a duty for the desired number of open stages and then correct it based on the measured length or pressure. The hysteresis also suggests a more efficient way to run the pump: pulsing it at full speed just long enough to snap a stage open, then dropping to a low duty that only holds it in place. At a fixed duty, a drop in pressure would also indicate that a leak has started. Folding the tube back is more difficult, since the pump idles near 2209\,RPM even at 0\% duty. Cutting the pump's 12\,V supply with a MOSFET or relay, or opening a vent valve to the reservoir, would allow the pressure to fall. The controller would also need to hold the PWM line low while the Arduino resets, so the pump does not run at full speed for those 2\,s.
+With the calibration curve, the Arduino could pick a duty for the desired number of open stages and then correct it with a PID controller using the measured length or pressure. The hysteresis also suggests an efficient way to run the pump, in which the pump is pulsed at full speed just long enough to snap a stage open and then dropped to a low duty that only holds it. At a fixed duty, a drop in pressure would also serve as an indicator of a leak. Folding the tube back is more difficult, since the pump's idle speed alone may produce enough pressure to keep the stages open. To solve this, we plan to add the fluidic equivalent of a multiplexer (MUX), a set of valves controlled by the Arduino that selects which path the fluid takes. When expanding, the MUX would connect the tube to the pump as in our current flow-through loop. When contracting, the MUX would instead send the pump's output through a bypass line straight back to the reservoir, so the pump keeps circulating without flowing through the tube. At the same time, it would close the tube's outlet and connect its inlet to a small vacuum pump that draws fluid back out and pulls the stages closed. Since the bypass keeps the main pump from pushing against a closed valve, the pump can keep running at its idle speed the entire time, and the vacuum alone decides when the tube contracts.
 
-With four nearly identical stages, the steps in the calibration curve would be difficult to distinguish. If each stage had a slightly different height or twist, each would open at its own $P_\text{up}$, and the tube would have five distinct lengths, one for each number of open stages. Rao et al.\ reached all 16 states of a four-cell Kresling stack by giving each cell its own energy barrier and using the direction of the magnetic field to open or close cells~\cite{rao2026}. Since a pump can only push fluid, the weakest stage will always open first with a single inlet. Reaching any combination of open and closed stages would therefore require a second input, such as a valve at each stage or a way to pull fluid back out.
+We also plan to make the switching order programmable. MERLIN shows that even identical units have distinct barriers, and our results show that the amount of epoxy on a stage can change its barrier. Giving each stage a slightly different height, twist, or coating thickness would spread the barriers further apart, allowing five clear lengths (one for each number of open stages). Rao et al.\ reached all 16 states of a four-cell Kresling stack by giving each cell its own barrier and using the direction of the magnetic field to open or close cells~\cite{rao2026}. Reaching every combination of open and closed stages with fluid would require more control over each stage, such as extending the MUX so that each stage has its own valve.
 
-\subsection{Leakage prevention}
+\subsection{Future work on leakage prevention}
 \label{sec:leaks}
-The leaks appeared where the creases fold the most: along the stage boundaries and near the end caps. This reflects the main challenge in sealing a folding wall. A coating stiff enough to seal a crease tends to crack when the crease folds, while a coating flexible enough to fold may not seal at all. Since our tube used only one coating method, we cannot yet determine which method works best. Table~\ref{tab:sealing} lists the methods we would compare, each applied to a fresh tube cut from the same pattern.
+Of the sealants we tested (Table~\ref{tab:sealants}), epoxy was the only one that both sealed the tube and allowed it to deploy, but we applied it with only one method. In future iterations, we plan to compare different ways of applying epoxy, each on a fresh tube cut from the same pattern, as listed in Table~\ref{tab:sealing}.
 
 \begin{table*}[t]
   \centering
-  \caption{Sealing methods to compare in future towers, each applied to a fresh tower cut from the same pattern.}
+  \caption{Epoxy application methods to compare in future tubes, each applied to a fresh tube cut from the same pattern.}
   \label{tab:sealing}
   \small
   \begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
     \toprule
     Method & Where the sealant goes & Expected trade-off \\
     \midrule
-    S1. Joints only & Epoxy on the glue seam, end caps, and fittings; folds and panels left bare & Least added stiffness, but the scored creases are not sealed \\
-    S2. Thin full coat & One thin brushed epoxy coat over the whole outer surface, applied with the tower deployed & Seals everything, but stiffens every fold and may crack at the creases \\
+    S1. Joints only & Epoxy on the glue seam, end caps, and fittings, with the folds and panels left bare & Least added stiffness, but the scored creases are not sealed \\
+    S2. Thin full coat & One thin brushed epoxy coat over the whole outer surface, applied with the tube deployed & Seals everything, but stiffens every fold and may crack at the creases \\
     S3. Masked creases & Panels and joints coated, with the scored lines masked by tape during coating & Folds stay flexible, but the uncoated creases may leak \\
-    S4. Inner coat & Epoxy poured inside the closed tower, rotated to coat the walls, then drained & Seals the creases from inside without coating the outer folds; thickness is hard to control \\
-    S5. Flexible coat or liner & A flexible coating such as silicone or urethane, or a thin plastic or latex liner inside the tower & Stays sealed as the creases fold; a liner must be bonded at the end caps \\
+    S4. Inner coat & Epoxy poured inside the closed tube, rotated to coat the walls, then drained & Seals the creases from inside without coating the outer folds, but the thickness is hard to control \\
+    S5. Flexible coat or liner & A flexible coating such as urethane, or a thin plastic or latex liner inside the tube & Stays sealed as the creases fold, but a liner must be bonded at the end caps \\
     \bottomrule
   \end{tabularx}
 \end{table*}
-To compare the methods, we would weigh each tube before and after coating to measure how much sealant was used, then put each tube through the same checks: whether it still folds by hand, a leak test with dyed water at a fixed duty, the lowest duty that produces visible motion, and the number of cycles before a leak appears. The lowest duty to move serves as an indirect measure of how much stiffness the coating adds, since by Eq.~\eqref{eq:pressure} a stiffer tube requires more pressure to deploy. With a pressure sensor, the leak rate could also be measured directly as the pressure a tube can hold at a given duty.
 
-The design of the tube itself could also be changed to reduce leaks. A laser cutter can control the depth of each score, which would produce cleaner, more consistent creases and remove less material at each fold. Clamping the end caps with a gasket or O-ring instead of epoxy would close two of the four leak paths. Finally, a geometry with a lower $P_\text{up}$ would deploy at a lower pressure, which would make any remaining leaks less significant.
+For each of the above methods, we would weigh the tube before and after coating to compare the amount of sealant used. Each tube would then go through the same checks, including a fold test by hand, a leak test with dyed water at a fixed duty, the lowest duty that makes it move, and the number of cycles before a leak appears. The lowest duty to move measures the added stiffness from the sealant. With a pressure sensor, we could also measure the leak rate directly as the pressure a tube can hold at a given duty.
 
-\subsection{Limitations}
-This project was a proof of concept. We cut and scored the tube with the lab's paper cutter rather than a laser cutter, folded it by hand, and tested a single sealed tube. Without a pressure sensor, we could relate pump setting to motion but not to pressure, so we cannot yet verify Eqs.~\eqref{eq:loss} and~\eqref{eq:pressure} directly. Our length measurements were taken from video frames and are accurate to about 10\%. Lastly, our coolant is designed for computers on Earth; a radiator in orbit would require a fluid suited to vacuum and the temperatures found there.
+We also plan to change the tube itself so that it leaks less. A laser cutter can set the depth of each score, which would give cleaner, more consistent creases and remove less material at each fold. Clamping the end caps with a gasket or O-ring instead of gluing them would remove the leaks near the caps. 
 
 \section{Applications}
-\paragraph{Heat transfer and deployable radiators.} Deployable radiators were the original motivation for this project. Since our tube is plumbed flow-through, coolant runs through it whenever it is deployed, so it already functions as a simple heat exchanger. A radiator built from sealed Kresling tubes could launch folded and then be deployed in orbit by the same coolant loop that later carries heat to it, allowing one pump to handle both deployment and cooling. With stages that open at different pressures, the radiator could also open more area as the coolant runs hotter and the pump is driven harder. The next step is to measure how much heat the tube rejects in its folded and deployed states, using the temperature sensor already on our control board.
+Although this project focused on demonstrating fluid-driven actuation, the sealed Kresling tube has several potential applications beyond the deployable radiator that originally motivated it. In this section, we discuss its use in heat transfer, fluidic circuits, soft robotics, and stronger hydraulic origami robots.
 
-\paragraph{Fluidic circuits.} Since a bistable stage holds its state and snaps at a threshold pressure, it can act as both a memory element and a switch in a fluid network. Our own formulation already points to this: in Eq.~\eqref{eq:loss}, each stage's loss coefficient depends on whether it is folded or deployed, so the state of a stage changes how easily fluid flows through it. A Kresling stage could therefore work as a pressure-operated valve, similar to the bistable soft valves and fluidic logic built from soft actuators~\cite{preston2019,rothemund2018}, moving part of the control into the fluid network itself.
+The most direct application is heat transfer for deployable radiators, which was the original motivation for this project. Coolant runs through it whenever it is deployed, allowing it to function as a simple heat exchanger. A radiator built from sealed Kresling tubes could launch in its folded state and then be deployed in orbit by the same coolant loop that later carries heat to its surface, allowing a single pump to handle both deployment and cooling. Furthermore, if each stage were designed to open at a different pressure, the radiator could expose more surface area as the coolant runs hotter and the pump is driven harder, saving additional energy that is originally used to deploy the radiator. In future iterations, we plan to measure how much heat the tube rejects in its folded and deployed states using the temperature sensor already on our control board, as well as an array of thermistors across the Kresling panels. 
 
-\paragraph{Soft robotics.} Sealed Kresling stages are inexpensive, soft modules that extend and twist under pressure. A row of them could crawl like a worm by opening and closing in sequence, as pneumatic Kresling robots have demonstrated~\cite{bhovad2019}, and stages arranged around an axis could bend an arm toward one side.
+The sealed Kresling tube could also serve as a component in fluidic circuits. Since a bistable stage holds its state and snaps at a threshold pressure, it can act as both a memory element and a switch within a fluid network. By assigning binary values to the expanded and folded states of each stage, the Kresling can establish a "fluidic bit." Our own formulation already reflects this behavior, as the loss coefficient of each stage in Eq.~\eqref{eq:loss} depends on whether the stage is folded or deployed, meaning the state of a stage changes how easily fluid flows through it. A Kresling stage could therefore function as a pressure-operated valve, similar to the bistable soft valves and fluidic logic built from soft actuators~\cite{preston2019,rothemund2018}. Additionally, this would move part of the control into the fluid network itself rather than relying entirely on external electronics.
 
-\paragraph{Stronger origami robots through hydraulics.} Origami robots are lightweight and easy to build, but they are usually weak, and the handbook chapter on origami robots identifies the lack of high-power actuators as an open problem~\cite{sung2024}. Driving them with a liquid is one way to add strength. Since water is nearly incompressible, pump pressure translates directly into force without the springiness of air, and a pressurized origami structure is also stiffer than an empty one~\cite{li2015}. A hydraulic Kresling stage could therefore serve as a load-bearing joint, leg, or linear actuator, driven by a small, inexpensive pump like ours.
+In soft robotics, sealed Kresling stages offer inexpensive, compliant modules that extend and twist under pressure. A row of these stages could crawl like a worm by opening and closing in sequence, as pneumatic Kresling robots have previously demonstrated~\cite{bhovad2019}. Stages arranged around a common axis could also bend a robotic arm toward one side by deploying selectively, opening the door to catheters constructed by Kresling tubes. 
 
+Lastly, hydraulic actuation could be used to build stronger origami robots. Though Origami robots are lightweight and easy to fabricate, they are generally weak due to their construction. Professor Cynthia Sung also identifies the lack of high-power actuators as an open problem in her handbook chapter on origami robots~\cite{sung2024}. Driving these robots by pressure from a liquid is one way to increase their strength, since pump pressure translates directly into force without the springiness of compressed air. Moreover, a pressurized origami structure is much stiffer than an empty one, increasing the rigidity of the body~\cite{li2015}. Ultimately, a hydraulic Kresling stage could serve as a load-bearing joint, leg, or linear actuator driven by a small, inexpensive pump.
+ 
 \section{Conclusions and future work}
-In this project, we built a proof of concept for a fluid-driven Kresling tube: a four-stage acetate Kresling tower, sealed with epoxy so that the folded sheet itself serves as the wall, and driven by a PWM-controlled pump. Under pump flow, the tube extended from about 60 to about 100\,mm, its stages snapped open one after another as predicted by our bistability analysis, and it deployed repeatedly, although the epoxy leaked at the stage boundaries. The places where it differed from our models, stopping short of its full length and opening from the ends inward, showed us what a more complete model would need to include. Ultimately, our results support the main idea behind this project: a single fluid loop can both deploy an origami structure and carry fluid through it.
+We built a proof of concept for a fluid-driven Kresling tube: a 4-stage cellulose acetate Kresling tower, sealed with epoxy so the folded sheet itself carries coolant fluid, and driven into multiple deployed stages by a PWM-controlled pump. When fully deployed, the tube roughly doubled in length and its stages snapped open one after another as predicted by the bistability analysis, although the epoxy leaked at the edges where the folded sheet was glued. The leaks along with the Kreslings bulging caused the tube to be stopped short of its full length, and the differing stiffness from the amount of epoxy applied caused the end Kresling cells to deploy first then inward, which showed what a fuller model needs to include. Overall, the result supports the idea behind our project: one fluid loop can both deploy an origami structure and carry fluid through it.
 
-\paragraph{Future work.}
+\paragraph{Future work}
 \begin{itemize}
-  \item \textbf{Control loop and calibration curve.} Add pressure and length sensors, measure a calibration curve for each tube, and use it to switch stages open and closed with the Arduino (Section~\ref{sec:control}).
-  \item \textbf{Leak prevention.} Compare the sealing methods in Table~\ref{tab:sealing}, cut tubes on a laser cutter, and seal the end caps with gaskets (Section~\ref{sec:leaks}).
-  \item \textbf{A more complete model.} Extend the model in Fig.~\ref{fig:energy} into a bar-and-hinge model of the full tower that includes panel bending, fold stiffness, and the coating, using MERLIN as in the Kresling labs~\cite{liu2017}.
-  \item \textbf{Thermal tests.} Measure how much heat the tube rejects in its folded and deployed states, which was the original goal of this project.
+  \item \textbf{Control loop and calibration curve.} Add pressure and length sensors, measure each tower's calibration curve, and use it for feedback control of tube deployment to the desired stage (Section~\ref{sec:control}).
+  \item \textbf{Leak prevention.} Experiment with different sealing methods of epoxy and seal the end caps with gaskets (Section~\ref{sec:leaks}).
+  \item \textbf{Thermal tests.} Measure the heat the tower rejects folded and deployed, the original goal of the project.
+  \item \textbf{Contracting the Kreslings.} Attach a multi-port selector valve and a transfer pump to enable compression of the Kresling tubes (Table~\ref{fig:Layout}).
 \end{itemize}
 
 \section{Lessons learned}
 \begin{itemize}
-  \item \textbf{Match the pattern to how it will be actuated.} We moved from Miura-ori to Kresling after considering how the fluid would get into the structure and stay in, not only how the structure folds.
-  \item \textbf{Sealing and folding work against each other.} A coating that stops leaks also stiffens the folds, so the sealing method is a design choice rather than a finishing step.
-  \item \textbf{Scoring makes folding possible.} Having the cutter score the fold lines \fillin{what we noticed when folding the acetate by hand}.
-  \item \textbf{Leaks start where folding is hardest.} The coating failed first at the stage boundaries, where the creases bend the most, rather than on the flat panels.
-  \item \textbf{Make the fluid visible.} Adding food coloring and filming every run made it easy to see how the tube filled, which stages opened first, and where it leaked. The videos also served as our length measurements.
-  \item \textbf{Datasheets leave things out.} The pump's datasheet gave neither the signal pinout nor a performance curve, so we measured both ourselves and wired the circuit so that a mistake could not damage anything.
-  \item \textbf{Startup behavior shows up in the data.} The pump runs at full speed while the Arduino resets, which corrupted part of one sweep until we identified the cause.
-  \item \textbf{Narrow the scope early.} Our proposal combined actuation, cooling, sensing, and a digital twin. Focusing on actuation first allowed us to complete one part well. \fillin{Teamwork notes.}
+    \item \textbf{Choose a pattern that considers all aspects of actuation.} We moved from Miura tubes to Kreslings after asking how the fluid would enter from the side, not only how the structure folds.
+    \item \textbf{Sealing and folding impact each other.} A coating stops leaks but also stiffens the folds, meaning the sealing method and material is a design choice, not a finishing step.
+    \item \textbf{Scoring allows leak-free folding.} Having the cutter score the fold lines without making holes all the way through allowed leak-free folds.
+    \item \textbf{Leaks start where folding happens most and where components connect} The coating failed first at the corners of creases that bend the most, then at where the sheet met itself and the end caps, not on the flat panels.
+    \item \textbf{Make the fluid visible}. Dying the coolant and filming every trial allowed use to see how the tubes filled, which Kresling cells opened first, and where the leaks happened.
+    \item \textbf{Startup behavior shows up in experimental data.} The pump runs at full speed while the Arduino resets, which caused corruptions in our sweep until we noticed it experimentally.
+    \item \textbf{Mdularize the scope.} Breaking the project into Kresling prototyping, sealing, pump actuation, and PWM control allowed us to test, debug, and combine each component efficiently as a team.
 \end{itemize}
 
 \section*{Author contributions}
-All authors worked together on the initial origami design, including folding geometry, material selection, dimensions, and configuration. S.K.\ (junior, ECE major, MSE minor) built the pump control electronics, wrote the Arduino and logging code, characterized the pump, and prepared the drawings \fillin{edit as needed}. M.N.\ (first-year PhD student, CEE) led the actuation mechanism, sealing, fabrication, and heat exchange design \fillin{edit as needed}. J.S.\ (junior, ECE major) \fillin{role}. All authors wrote the report.
+All authors worked together on the initial origami design, including folding geometry, material selection, dimensions, and configuration. M.N.\ (first-year PhD student, CEE) led the actuation mechanism, sealing, and simulations. S.K.\ (2028, ECE major, MSE minor) built the pump control electronics, wrote the Arduino and logging code, characterized the pump, and prepared the drawings. J.S.\ (2028, ECE major, robotics minor) built the pump control electronics, wrote the Arduino and logging code, characterized the pump, and prepared the drawings. All authors wrote the report.
 
 \section*{Acknowledgments}
-We thank Professor Glaucio H.\ Paulino and the CEE345/CEE545 course staff \fillin{names} for guidance.
-
-\section*{Data availability}
-Code, pump data, the cut file, and drawings are at \url{https://github.com/Sean-KSH/cee345-kresling-actuation}. \fillin{Make the repository public or add the graders before submitting.}
+We would like to thank Professor Glaucio H. Paulino for teaching CEE345/CEE545 and for his guidance throughout this project. 
+\newline\newline We are also grateful to our lab coordinators and project consultants, Dr.\ Tuo Zhao and Dr.\ Shixi Zhang, for their help in developing and refining our project. We thank our teaching assistants, Kevin Liu, Dr.\ Yifan Rao, Audrey Zhang, and Borui Xu, for their support during the labs and for their feedback on our designs. Lastly, we thank the Princeton Keller Center Makerspace for access to the 3D printers used to make our end caps.
 
 \small
 \begin{thebibliography}{99}
@@ -370,7 +406,7 @@ Code, pump data, the cut file, and drawings are at \url{https://github.com/Sean-
 \bibitem{sung2024} C.~Sung, J.~Paik, ``Origami robots'' in \emph{Handbook on Soft Robotics}, T.~Nanayakkara, Ed. (Springer, Cham, 2024), pp.~315--347. \url{https://doi.org/10.1007/978-3-031-68620-7_9}.
 \bibitem{grinham2020} J.~Grinham \emph{et al.}, Origami microfluidics for radiant cooling with small temperature differences in buildings. \emph{Appl. Energy} \textbf{277}, 115610 (2020).
 \bibitem{kresling2008} B.~Kresling, ``Natural twist buckling in shells: From the hawkmoth's bellies to the deployable Kresling-pattern and cylindrical Miura-ori'' in \emph{Proceedings of the 6th International Conference on Computation of Shell and Spatial Structures} (IASS-IACM, Ithaca, NY, 2008).
-\bibitem{rao2026} Y.~Rao, T.~Zhao, K.~Manos, M.~Chen, G.\,H.~Paulino, \fillin{title}. \emph{Proc. Natl. Acad. Sci. U.S.A.} (2026). \url{https://doi.org/10.1073/pnas.2615316123}. \fillin{Confirm title and author order.}
+\bibitem{rao2026} Y.~Rao, T.~Zhao, K.~Manos, M.~Chen, G.\,H.~Paulino, Origami state machine with time-varying magnetic fields. \emph{Proc. Natl. Acad. Sci. U.S.A.} (2026). \url{https://doi.org/10.1073/pnas.2615316123}.
 \bibitem{bhovad2019} P.~Bhovad, J.~Kaufmann, S.~Li, Peristaltic locomotion without digital controllers: Exploiting multi-stability in origami to coordinate robotic motion. \emph{Extreme Mech. Lett.} \textbf{32}, 100552 (2019).
 \bibitem{novelino2020} L.\,S.~Novelino, Q.~Ze, S.~Wu, G.\,H.~Paulino, R.~Zhao, Untethered control of functional origami microrobots with distributed actuation. \emph{Proc. Natl. Acad. Sci. U.S.A.} \textbf{117}, 24096--24101 (2020).
 \bibitem{li2015} S.~Li, K.\,W.~Wang, Fluidic origami: A plant-inspired adaptive structure with shape morphing and stiffness tuning. \emph{Smart Mater. Struct.} \textbf{24}, 105031 (2015).
