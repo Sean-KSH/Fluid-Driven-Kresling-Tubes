@@ -4,9 +4,9 @@
 
 | File | What it is |
 |---|---|
-| [`Kresling_Array_Option_3_ABAB.studio3`](Kresling_Array_Option_3_ABAB.studio3) | The Silhouette Studio file used on the Silhouette Cameo 4 from the course labs, which cut the outline and scored the fold lines in the acetate sheet. We then folded, assembled, and epoxy-coated the tower by hand. For this proof of concept we did not use a laser cutter; that is the next step. |
+| [`Kresling_Array_Option_3_ABAB.studio3`](Kresling_Array_Option_3_ABAB.studio3) | The Silhouette Studio file used on the Silhouette Cameo 4 from the course labs, which cut the outline and scored the fold lines in the acetate sheet. We then folded, glued, and epoxy-coated the tube by hand. |
 | [`kresling_geometry.py`](kresling_geometry.py) | Reads the cut file, prints the folded geometry, and saves a preview SVG |
-| [`kresling_energy.py`](kresling_energy.py) | Bar-and-hinge style energy model of one stage: energy and pressure against height (report Fig. 2), plus the course checks (Maekawa, Kawasaki, Lang's two-state rule) |
+| [`kresling_energy.py`](kresling_energy.py) | Simplified bar model of one stage (energy and pressure against height), plus the course checks (Maekawa, Kawasaki, Lang's two-state rule). This was an early check; the final report uses MERLIN instead. |
 | [`KreslingCap.SLDPRT`](KreslingCap.SLDPRT), [`KreslingCap.STL`](KreslingCap.STL) | End cap CAD (SolidWorks part and STL) |
 | [`kresling_pattern_ABAB.svg`](kresling_pattern_ABAB.svg) | Preview of the pattern made by the script. It is not to scale, so cut from the .studio3 file. |
 
@@ -21,17 +21,12 @@ Four hexagonal (n = 6) Kresling stages on one sheet, with adjacent stages of opp
 
 ## Folded geometry
 
-`python fabrication/kresling_geometry.py` solves the rigid-panel Kresling equations for the heights where the panels fit without stretching:
+The final report uses the rigid-panel design equations from the Kresling labs, which give a deployed stage height of about 29.3 mm, a folded stage height of about 4.3 mm, and a twist of about 44° between the two states. The deployed tube is about 117 mm tall with rigid panels.
 
-| State | Twist | Height per stage |
-|---|---|---|
-| Deployed | 37.3° | 29.4 mm |
-| Folded | 82.7° | about 0 (folds flat) |
+`python fabrication/kresling_geometry.py` solves the same rigid-panel problem exactly from the measured crease lengths. It gives a deployed height of 29.4 mm at a twist of 37.3°, and a folded height near zero at 82.7°. The folded height is very sensitive to the crease lengths, so a 0.1 mm change in the long diagonal moves it by several millimeters, which is why the two methods differ there.
 
-Each stage twists 45.4° between the two states, and the deployed tower is about 117 mm tall with rigid panels. Between those two states the panels have to strain, which is what can make each stage bistable. Because the stages alternate handedness, their twists cancel when all four fold together, so the end caps don't rotate relative to each other.
-
-The real acetate tower will differ: the panels bend, and the folded height depends on the sheet thickness and how tightly the creases close.
+The built tube does not reach either folded height. Once cured, the epoxy holds the creases partly open, so its most folded state is about 60 mm between the end caps. Because the stages alternate handedness, their twists cancel when all four move together, so the end caps don't rotate relative to each other.
 
 ## Bistability
 
-`python fabrication/kresling_energy.py` treats the panel diagonals as bars and finds, for each stage height, the twist with the least stretching energy. The energy is zero at the flat and deployed heights with a barrier at about 21 mm, and the pressure needed to open a stage peaks at about 16 mm and then drops, so a stage should snap open once that pressure is passed. Fold stiffness is left out, so only the shape of the curves is meaningful. All 15 interior vertices of the pattern satisfy developability, Maekawa (M - V = 2), and Kawasaki.
+`python fabrication/kresling_energy.py` treats the panel diagonals as bars and finds, for each stage height, the twist with the least stretching energy. The energy is zero at the folded and deployed heights with a barrier at about 21 mm, and the pressure needed to open a stage peaks at about 16 mm and then drops, so a stage should snap open once that pressure is passed. Fold stiffness is left out, so only the shape of the curves is meaningful. All 15 interior vertices of the pattern satisfy developability, Maekawa (M - V = 2), and Kawasaki.
